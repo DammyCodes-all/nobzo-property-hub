@@ -8,7 +8,7 @@ Visual preview: [`design-system.html`](./design-system.html)
 
 **Thesis.** A property browser that earns trust through clarity and material restraint, not through dashboard chrome. It refuses the generic SaaS card grid and the stock “premium real estate” palette.
 
-**Own-world.** Deep warm-charcoal ground, ivory ink, forest green for selection and active state, laterite for annotation and emphasis. Gloock gives property names and prices an editorial voice; Archivo keeps controls, labels, and data precise. Cards are framed photographs: a one-pixel border lighter than the ground, an inset image, no shadow. Details measure the home along an open spec rail — a hairline with dimension ticks — instead of a boxed table.
+**Own-world.** Deep warm-charcoal ground, ivory ink, dominant laterite for primary actions and selection. Gloock gives property names and prices an editorial voice; Archivo keeps controls, labels, and data precise. Cards are framed photographs: a one-pixel border lighter than the ground, an inset image, no shadow. Details measure the home along an open spec rail — a hairline with dimension ticks — instead of a boxed table.
 
 **Story.** The visitor lands on a working listing screen, understands price, location, and size at a glance, and opens a property with confidence. Administrators get the same clarity in Swagger; the design system does not pretend there is an admin UI.
 
@@ -21,7 +21,7 @@ Visual preview: [`design-system.html`](./design-system.html)
 ## Principles
 
 1. **Photography first.** The listing image is the largest, most detailed element on the card. The interface does not compete with it.
-2. **One accent, used for meaning.** Ivory carries the primary action. Forest marks selection and active state; laterite annotates. Semantic colors only carry status.
+2. **One accent, used for meaning.** Laterite carries the primary action and selection — the one dominant colour, so the button to tap is never in doubt. Semantic colors only carry status.
 3. **Borders and space, not shadows.** Cards use a hairline border lighter than the ground. Shadows belong to floating controls only.
 4. **Editorial hierarchy, functional UI.** Gloock for names and prices; Archivo for everything a person operates. Never the reverse.
 5. **Motion explains.** One authored moment per surface, not an identical entrance on every card.
@@ -38,17 +38,13 @@ All values are CSS hex; React Native receives the same values in `tokens.ts` (Ph
 | `surfaceSunken` | `#1A1610` | Image wells, disabled fills |
 | `skeleton` | `#2C261C` | Loading placeholders |
 | `neutralSoft` | `#2A251E` | For rent / sold badge backgrounds |
-| `ink` | `#F3EEE3` | Primary text; primary button fill |
-| `inkPressed` | `#E6DCC3` | Primary button pressed |
+| `ink` | `#F3EEE3` | Primary text |
+| `inkPressed` | `#E6DCC3` | Pressed labels on light fills |
 | `inkSecondary` | `#BFB5A3` | Secondary text |
 | `inkTertiary` | `#9C927F` | Captions and metadata (AA on canvas) |
 | `border` | `#393227` | Hairlines, card outlines |
 | `borderStrong` | `#554A38` | Inputs, stronger dividers |
-| `brand` | `#2C7154` | Selection borders, active accents |
-| `brandPressed` | `#256B4F` | Pressed selection |
-| `brandSoft` | `#1E3A2C` | Selected chips, soft fills |
-| `brandText` | `#93D3B0` | Links, selected chip labels |
-| `accent` | `#E07A52` | Laterite: focus ring, annotation |
+| `accent` | `#E07A52` | Laterite: primary actions, selection, focus ring |
 | `accentText` | `#E89B78` | “For sale” badge text |
 | `accentSoft` | `#3D251B` | Accent badge backgrounds |
 | `success` | `#6FCB95` | Available (text on `successSoft`) |
@@ -120,9 +116,9 @@ Cards `16`; buttons and inputs `12`; images inside cards `12`; badges and chips 
 ### Buttons
 
 - Height `48` (default) and `52` (large); radius `12`; label `label` token.
-- **Primary:** ink (ivory) background, canvas text, pressed `inkPressed`.
+- **Primary:** laterite (`accent`) background, canvas text, pressed `accentText`. The dominant action colour — one per screen.
 - **Secondary:** surface background, `borderStrong` border, ink text.
-- **Ghost:** transparent, `brandText`, no border.
+- **Ghost:** transparent, ink text, no border.
 - **Destructive:** danger background, dark label (`#22100B`).
 - **Disabled:** `surfaceSunken` background, `inkTertiary` text, no press state.
 - **Loading:** keep width; replace label with a small spinner and “Working…” for screen readers.
@@ -134,11 +130,11 @@ Cards `16`; buttons and inputs `12`; images inside cards `12`; badges and chips 
 - Label above the field, always visible. Placeholder is an example, never the label.
 - Focus: `2px` laterite ring outside the border, no layout shift.
 - Error: danger border plus a caption below; use `aria-invalid` / `accessibilityState`.
-- Search field includes a 20px search icon; clear button has an accessible label.
+- Search is an always-visible full-width field in the listing header: height `44`, radius `12`, `surface` background, `borderStrong` border, laterite focus border. Typing filters live (debounced by the screen); a clear (✕) button appears only when text is present. No pop-open dialog.
 
 ### Chips and badges
 
-- Chips are filters: height `36`, pill, border; selected uses `brandSoft`, `brandText`, `brand` border.
+- Chips are filters: height `36`, pill, border; selected uses the laterite (`accent`) background and border with canvas text.
 - Badges are status: height `24`, pill, 11px overline text.
   - Available: `successSoft` / `success`.
   - For sale: `accentSoft` / `accentText`.
@@ -163,7 +159,7 @@ An open measurement rail, not a table: a hairline with small end ticks (like dim
 
 ### Empty and error states
 
-- Large 32px icon (no icon tile), heading in `title`, one sentence of body copy, one action.
+- Centred in the remaining screen height on mobile; icon, heading, body, and action centred as a group. Large 32px icon (no icon tile), heading in `title`, one sentence of body copy, one action.
 - Empty: “No properties match your filters.” Action: “Clear filters.”
 - Error: “We couldn't load properties.” Body: “Check your connection and try again.” Action: “Try again.”
 - No illustrations of houses; the product's own photography is the visual material.
@@ -178,10 +174,10 @@ An open measurement rail, not a table: a hairline with small end ticks (like dim
 
 ### Listing — “Available homes”
 
-1. Compact top bar: `NOBZO` wordmark in Archivo 700, tracked; no eyebrow.
+1. Compact top bar: `NOBZO` wordmark in Gloock 20/24 — the display face, so the masthead matches the heading and prices; no eyebrow.
 2. Display heading “Available homes” (Gloock 36/40).
 3. Inline count: “12 properties in Lagos and Abuja” (Archivo 14, secondary).
-4. Search field, full width.
+4. Full-width search field under the count (height 44); filters as you type, ✕ clears. The top bar holds only the wordmark and the account icon.
 5. Type chips: All, Apartments, Houses, Duplexes.
 6. Property cards, single column on phones; two columns ≥700px with max width 720.
 7. Pull to refresh. No bottom tab bar; the app has one job in v1.
@@ -235,7 +231,7 @@ Plain, specific, calm. “Available homes,” “For rent,” “3 bedrooms.” 
 
 - Phase 5 creates `mobile/src/theme/tokens.ts`, `typography.ts`, and `index.ts` from these tables.
 - Fonts: `@expo-google-fonts/gloock` and `@expo-google-fonts/archivo`, loaded with `expo-font` and `expo-splash-screen`.
-- Icons: Feather via `@expo/vector-icons`, one stroke weight, 20/24px.
+- Icons: Hugeicons (`@hugeicons/react-native` + `@hugeicons/core-free-icons`) behind the shared semantic `Icon` component (`mobile/src/components/Icon.tsx`); one stroke weight (1.8), sizes by context — 12px metadata, 18px actions, 28–40px placeholders.
 - Images: `expo-image`.
 - The design preview is documentation, not the app. It uses the same tokens, fonts, and photography so the visual direction can be approved before React Native work begins.
 
