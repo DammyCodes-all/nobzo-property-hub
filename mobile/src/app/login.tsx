@@ -33,7 +33,9 @@ export default function LoginScreen() {
     return (
       <Screen scroll>
         <BackRow />
-        <Text style={styles.body}>Checking your saved login…</Text>
+        <View style={styles.centered}>
+          <Text style={styles.body}>Checking your saved login…</Text>
+        </View>
       </Screen>
     );
   }
@@ -42,29 +44,31 @@ export default function LoginScreen() {
     return (
       <Screen scroll>
         <BackRow />
-        <Text style={styles.heading}>Your account</Text>
-        <View style={styles.accountCard}>
-          <View style={styles.accountTop}>
-            <Text style={styles.accountName}>{user.name}</Text>
-            <Badge label={isAdmin ? 'Admin' : 'Member'} tone={isAdmin ? 'sale' : 'neutral'} />
+        <View style={styles.centered}>
+          <Text style={styles.heading}>Your account</Text>
+          <View style={styles.accountCard}>
+            <View style={styles.accountTop}>
+              <Text style={styles.accountName}>{user.name}</Text>
+              <Badge label={isAdmin ? 'Admin' : 'Member'} tone={isAdmin ? 'sale' : 'neutral'} />
+            </View>
+            <Text style={styles.bodyS}>{user.email}</Text>
           </View>
-          <Text style={styles.bodyS}>{user.email}</Text>
-        </View>
-        {isAdmin ? (
+          {isAdmin ? (
+            <Button
+              title="New property"
+              icon={<Icon name="add" size={18} color={colors.canvas} />}
+              onPress={() => router.push('/properties/new')}
+              style={styles.action}
+            />
+          ) : null}
           <Button
-            title="New property"
-            icon={<Icon name="add" size={18} color={colors.canvas} />}
-            onPress={() => router.push('/properties/new')}
+            variant="secondary"
+            title="Sign out"
+            icon={<Icon name="logout" size={18} color={colors.ink} />}
+            onPress={() => void signOut()}
             style={styles.action}
           />
-        ) : null}
-        <Button
-          variant="secondary"
-          title="Sign out"
-          icon={<Icon name="logout" size={18} color={colors.ink} />}
-          onPress={() => void signOut()}
-          style={styles.action}
-        />
+        </View>
       </Screen>
     );
   }
@@ -103,60 +107,67 @@ export default function LoginScreen() {
   return (
     <Screen scroll>
       <BackRow />
-      <Text style={styles.heading}>Welcome back</Text>
+      <View style={styles.centered}>
+        <Text style={styles.heading}>Welcome back</Text>
 
-      <View style={styles.form}>
-        <TextField
-          label="Email"
-          value={email}
-          onChangeText={setEmail}
-          error={fieldErrors.email}
-          placeholder="Email address"
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoComplete="email"
-          textContentType="emailAddress"
-          returnKeyType="next"
-        />
-        <TextField
-          label="Password"
-          value={password}
-          onChangeText={setPassword}
-          error={fieldErrors.password}
-          placeholder="Your password"
-          secureToggle
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoComplete="current-password"
-          textContentType="password"
-          returnKeyType="go"
-          onSubmitEditing={() => void submit()}
-        />
-        {formError ? (
-          <View style={styles.errorBox}>
-            <Text style={styles.errorText}>{formError}</Text>
-          </View>
-        ) : null}
-        <Button title="Log in" loading={submitting} onPress={() => void submit()} />
-      </View>
+        <View style={styles.form}>
+          <TextField
+            label="Email"
+            value={email}
+            onChangeText={setEmail}
+            error={fieldErrors.email}
+            placeholder="Email address"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="email"
+            textContentType="emailAddress"
+            returnKeyType="next"
+          />
+          <TextField
+            label="Password"
+            value={password}
+            onChangeText={setPassword}
+            error={fieldErrors.password}
+            placeholder="Your password"
+            secureToggle
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="current-password"
+            textContentType="password"
+            returnKeyType="go"
+            onSubmitEditing={() => void submit()}
+          />
+          {formError ? (
+            <View style={styles.errorBox}>
+              <Text style={styles.errorText}>{formError}</Text>
+            </View>
+          ) : null}
+          <Button title="Log in" loading={submitting} onPress={() => void submit()} />
+        </View>
 
-      <View style={styles.registerRow}>
-        <Text style={styles.bodyS}>No account yet?</Text>
-        <Pressable
-          onPress={() => router.push('/register')}
-          accessibilityRole="button"
-          accessibilityLabel="Create an account"
-          hitSlop={8}
-        >
-          <Text style={styles.link}>Create one</Text>
-        </Pressable>
+        <View style={styles.registerRow}>
+          <Text style={styles.bodyS}>No account yet?</Text>
+          <Pressable
+            onPress={() => router.push('/register')}
+            accessibilityRole="button"
+            accessibilityLabel="Create an account"
+            hitSlop={8}
+          >
+            <Text style={styles.link}>Create one</Text>
+          </Pressable>
+        </View>
       </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  centered: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingVertical: space[6],
+  },
   heading: {
     ...textStyles.displayL,
     color: colors.ink,
