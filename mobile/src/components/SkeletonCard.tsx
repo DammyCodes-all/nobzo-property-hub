@@ -1,11 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { AccessibilityInfo, Animated, Platform, StyleSheet, View } from 'react-native';
 
 import { colors, radii, space } from '@/theme';
 
 /** Gentle opacity pulse; disabled when the system reduced-motion setting is on. */
 function usePulse() {
-  const opacity = useRef(new Animated.Value(1)).current;
+  // Lazy one-time initialization (the ref-object pattern is flagged by
+  // react-hooks/refs in current React Compiler-era rules).
+  const [opacity] = useState(() => new Animated.Value(1));
 
   useEffect(() => {
     let cancelled = false;

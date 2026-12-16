@@ -21,7 +21,7 @@ export interface SpecRailProps {
  */
 export function SpecRail({ items, compact = false }: SpecRailProps) {
   return (
-    <View style={styles.rail}>
+    <View style={[styles.rail, items.length < 4 ? styles.railCenter : null]}>
       <View style={[styles.tick, styles.tickLeft]} />
       {items.map((item, index) => (
         <View
@@ -30,12 +30,16 @@ export function SpecRail({ items, compact = false }: SpecRailProps) {
             styles.item,
             index > 0 ? styles.itemDivider : null,
             compact ? styles.itemCompact : null,
+            items.length < 4 ? styles.itemAuto : null,
           ]}
         >
-          <Text style={textStyles.overline}>{item.label}</Text>
+          <Text style={[textStyles.overline, styles.label]}>{item.label}</Text>
           <Text
             numberOfLines={1}
-            style={[compact ? styles.valueCompact : styles.value, styles.valueBase]}
+            style={[
+              compact && items.length >= 4 ? styles.valueCompact : styles.value,
+              styles.valueBase,
+            ]}
           >
             {item.value}
           </Text>
@@ -53,7 +57,10 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.borderStrong,
     paddingTop: space[3],
-    marginTop: space[4],
+    marginTop: space[5],
+  },
+  railCenter: {
+    justifyContent: 'center',
   },
   tick: {
     position: 'absolute',
@@ -76,10 +83,21 @@ const styles = StyleSheet.create({
   itemCompact: {
     paddingRight: space[2],
   },
+  // With fewer than four facts (e.g. land), cluster left at content width
+  // instead of stretching single items across the whole row.
+  itemAuto: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
+    paddingRight: space[6],
+  },
   itemDivider: {
     paddingLeft: space[4],
     borderLeftWidth: 1,
     borderLeftColor: colors.border,
+  },
+  label: {
+    color: colors.inkTertiary,
   },
   valueBase: {
     fontFamily: fontFamilies.semibold,
