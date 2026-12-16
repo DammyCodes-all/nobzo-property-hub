@@ -38,7 +38,7 @@ nobzo-property-hub/
 
 ## Design
 
-The interface uses **Keystone**, a warm editorial system: limestone canvas, ink, forest actions, laterite annotations, Gloock display type and Archivo UI. It is designed for trust and clarity, not dashboard decoration.
+The interface uses **Keystone**, a dark architectural editorial system: deep warm-charcoal ground, ivory type, forest selection, laterite annotations, Gloock display type and Archivo UI. It is designed for trust and clarity, not dashboard decoration.
 
 Open `docs/design-system.html` in a browser to review the palette, type, components, and phone-sized listing/detail mockups. The design system is documented in [`docs/design-system.md`](docs/design-system.md).
 
@@ -47,12 +47,12 @@ Open `docs/design-system.html` in a browser to review the palette, type, compone
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Foundations, docs, design system, browser preview | complete — awaiting review |
-| 1 | NestJS skeleton, SQLite schema/migrations, seed, health | planned |
-| 2 | Auth, users, JWT, roles, rate limiting | planned |
-| 3 | Properties CRUD, filters, pagination, Swagger | planned |
-| 4 | Hardening, e2e tests, OpenAPI export, README API | planned |
-| 5 | Expo foundation, fonts, tokens, UI primitives, API client | planned |
-| 6 | Listing/detail screens, loading/error/empty states | planned |
+| 1 | NestJS skeleton, SQLite schema/migrations, seed, health | complete |
+| 2 | Auth, users, JWT, roles, rate limiting | complete |
+| 3 | Properties CRUD, filters, pagination, Swagger | complete |
+| 4 | Hardening, e2e tests, OpenAPI export, README API | complete |
+| 5 | Expo foundation, fonts, tokens, UI primitives, API client | complete |
+| 6 | Listing/detail screens, loading/error/empty states | complete — awaiting review |
 | 7 | Screenshots/video, checklist, final demo | planned |
 
 ## Planned setup
