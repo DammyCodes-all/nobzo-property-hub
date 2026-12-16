@@ -14,7 +14,7 @@ The backend is a NestJS REST API (TypeScript, Drizzle ORM, SQLite, JWT auth, Swa
 
 | Admin login | New property form |
 |---|---|
-| <img src="docs/screenshots/login.jpg" width="300" alt="Login screen with demo accounts"> | <img src="docs/screenshots/create-property.jpg" width="300" alt="Create property form"> |
+| <img src="docs/screenshots/login.jpg" width="300" alt="Login screen"> | <img src="docs/screenshots/create-property.jpg" width="300" alt="Create property form"> |
 
 | API documentation (Swagger) |
 |---|
