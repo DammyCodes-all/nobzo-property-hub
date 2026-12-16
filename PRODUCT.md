@@ -14,34 +14,34 @@ Package manager: pnpm, used independently in `backend/` and `mobile/` (no worksp
 
 ## Users
 
-- **Property seekers:** people browsing available homes on a phone. They want to compare price, location, size, and photos quickly, often while on the move.
-- **Property administrators:** the people who create and maintain listings. In v1 they work in the mobile app (login required); Swagger/HTTP remains available and enforces the same server-side rules.
+- People looking for a home. They browse available listings on a phone and want to compare price, location, size and photos quickly, often while out and about.
+- Admins. They add and maintain the listings. In this version they log in and work in the mobile app. Swagger, the by-hand API test page, enforces the same rules on the server.
 
 ## Product Purpose
 
-A simplified property management system built for the NOBZO Verse Limited full-stack internship assessment. It lets the public browse available properties and read their details, and lets an authenticated administrator manage the listing catalogue. Success means the complete flow is easy to demo, easy to explain, and visibly well engineered.
+This project was built for the NOBZO Verse Limited full-stack internship assessment. It is a small property system. Anyone can browse available homes and read the details. A logged-in admin can manage the listings. The test for success is simple: the full flow should be easy to show and easy to explain, and the code should hold up when someone reads it.
 
 ## Positioning
 
-This is an assessment project, not a commercial product. Its differentiator is engineering quality: a small, typed API with a clean module boundary, a real authorization model, documented endpoints, and a design-led mobile client. Do not invent customers, benchmarks, pricing claims, or capabilities the app does not have.
+Treat this as an assessment project, not a product for sale. Its strength is the engineering: a small API where the server and the app agree on the exact data shape, a real login and role system, documented endpoints, and a mobile app with a proper design. Do not invent customers, numbers, prices or features the app does not have.
 
 ## Operating Context
 
-- Local demo: Expo Go on a phone or emulator, API on the local network, Swagger at `/docs`.
-- Seed data provides a demo admin, a demo user, and realistic Nigerian property listings with photography.
-- The mobile app is the whole demo: browsing for everyone, registration/login for members, and create/edit/delete listings for admins — all in the app, with the server enforcing admin-only writes.
-- The repository is submitted as a GitHub project with a README, API docs, and screenshots/video.
+- For a local demo: run the API on your computer, open the app with Expo Go on a phone (or an emulator, a fake phone on your computer), and use Swagger at `/docs`.
+- Seed data gives the demo a ready admin, a demo member, and made-up Nigerian listings with photos.
+- The mobile app is the whole demo: browsing for everyone, registration and login for members, and create, edit and delete for admins, all inside the app. The server checks the same admin-only rule.
+- The finished project goes on GitHub with a README, API docs, and screenshots or a video.
 
 ## Capabilities and Constraints
 
-- Property CRUD with validation and consistent errors.
+- Properties can be created, read, updated and deleted (CRUD), with checks on the input and the same error shape everywhere.
 - Public reads; `ADMIN` writes; `USER` read-only.
-- In-app registration/login with a persisted session (SecureStore on phones); admins create/edit/delete listings from the phone.
+- People can register and log in inside the app. The login stays saved on the phone. Admins add, edit and delete listings from the phone.
 - Email/password registration and login, Argon2id hashing, JWT access tokens.
-- Pagination, search, city/type/status filters, and sorting on the listing endpoint.
+- The listing endpoint can be searched and filtered by city, type and status, sorted, and paged through a few at a time (pagination).
 - Swagger documentation with bearer auth.
 - Mobile listing and detail screens with loading, error, and empty states.
-- SQLite is the database for v1. Business logic depends on repository interfaces so a PostgreSQL implementation can be added without changing services, controllers, or API contracts. The swap is not a one-line driver change: it requires a Postgres schema, migrations, and repository implementations.
+- SQLite is the database in this version. The code talks to the database through repository interfaces (a swap layer between the business code and the database), so Postgres can be added later without changing services, controllers or the API. That swap is real work: a Postgres schema, migrations (database change scripts), and new repository code. It is not a one-line driver change.
 - Out of scope for v1: file uploads (images are pasted URLs in the app form), refresh tokens, password reset, email verification, soft delete, audit logs, multi-tenancy, payments, favourites, messaging.
 - No official NOBZO logo, brand guide, or real listing data was supplied. The app name and visual system are proposals for this assessment.
 
@@ -60,15 +60,15 @@ This is an assessment project, not a commercial product. Its differentiator is e
 
 ## Product Principles
 
-1. **Complete over broad.** A small feature set that works end to end beats a large unfinished one.
-2. **The API is the contract.** DTOs, status codes, errors, and Swagger must agree.
-3. **Secure by default.** Protected routes are the default; public routes opt out explicitly.
-4. **Explainable engineering.** Every abstraction must have a reason the candidate can defend in review.
-5. **The interface earns trust.** Calm hierarchy, real content, honest states, no decorative noise.
+1. Finish small things fully. A small feature set that works start to finish beats a big one that is half done.
+2. The API is a promise. Request shapes, status codes, errors and Swagger have to match.
+3. Login by default. Routes are protected unless they clearly opt out by being marked public.
+4. Every extra layer needs a reason. If a reviewer asks why it exists, the answer should be short.
+5. Make the interface feel trustworthy. Clear order, real content, honest loading and error states, no decoration for its own sake.
 
 ## Accessibility & Inclusion
 
-- WCAG AA contrast for text and controls.
+- Text and controls pass WCAG AA contrast (the standard accessibility level for contrast).
 - Minimum 44pt touch targets.
 - Dynamic type support; layouts must not depend on fixed text heights.
 - Status is conveyed by text as well as colour.
