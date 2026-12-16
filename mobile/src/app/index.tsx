@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
+  Pressable,
   RefreshControl,
   StyleSheet,
   Text,
@@ -9,16 +10,19 @@ import {
   View,
 } from 'react-native';
 import { router } from 'expo-router';
+import { Icon } from '@/components/Icon';
 
 import { ApiError, type Property, type PropertyType } from '@/lib/api';
+import { useAuth } from '@/lib/auth';
 import { usePropertiesList } from '@/hooks/useProperties';
+import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
 import { PropertyCard } from '@/components/PropertyCard';
 import { Screen } from '@/components/Screen';
 import { SearchField } from '@/components/SearchField';
 import { SkeletonCard } from '@/components/SkeletonCard';
 import { EmptyState, ErrorState } from '@/components/StatePanels';
-import { colors, space } from '@/theme';
+import { colors, radii, space } from '@/theme';
 import { fontFamilies, textStyles } from '@/theme/typography';
 
 const TYPE_FILTERS: { label: string; value: PropertyType | undefined }[] = [
@@ -170,6 +174,7 @@ function ListingHeader({
   typeIndex,
   onTypeChange,
 }: ListingHeaderProps) {
+  const { user, isAdmin } = useAuth();
   const countText =
     total === undefined
       ? 'Loading homes…'
@@ -183,7 +188,23 @@ function ListingHeader({
     <View>
       <View style={styles.topBar}>
         <Text style={styles.wordmark}>NOBZO</Text>
-        <Text style={styles.topBarMeta}>Nigeria</Text>
+        <Pressable
+          onPress={() => router.push('/login')}
+          accessibilityRole="button"
+          accessibilityLabel={
+            user ? `Your account, signed in as ${user.name}` : 'Log in to your account'
+          }
+          // Slim ghost button (36px visual); hitSlop keeps a generous tap target.
+          hitSlop={10}
+          style={styles.accountButton}
+        >
+          <Icon
+            name={user ? 'user-check' : 'user'}
+            size={18}
+            color={colors.inkSecondary}
+          />
+          {user ? <View style={styles.accountDot} /> : null}
+        </Pressable>
       </View>
       <Text style={styles.heading}>Available homes</Text>
       <Text style={styles.count}>{countText}</Text>
@@ -200,6 +221,14 @@ function ListingHeader({
           />
         ))}
       </View>
+      {isAdmin ? (
+        <Button
+          title="New property"
+          icon={<Icon name="add" size={18} color={colors.canvas} />}
+          onPress={() => router.push('/properties/new')}
+          style={styles.newPropertyButton}
+        />
+      ) : null}
     </View>
   );
 }
@@ -209,20 +238,38 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: space[3],
+    paddingVertical: space[2],
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
   wordmark: {
-    fontFamily: fontFamilies.bold,
-    fontSize: 12,
-    lineHeight: 16,
-    letterSpacing: 2.2,
+    // Gloock, like the heading and prices below it — a tracked Archivo
+    // label here read as a different font next to the display face.
+    fontFamily: fontFamilies.display,
+    fontSize: 20,
+    lineHeight: 24,
+    letterSpacing: 0.4,
     color: colors.ink,
   },
-  topBarMeta: {
-    ...textStyles.caption,
-    color: colors.inkTertiary,
+  accountButton: {
+    // Ghost button, same treatment as other icon actions: no fill/border.
+    width: 36,
+    height: 36,
+    borderRadius: radii.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  accountDot: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    width: 8,
+    height: 8,
+    borderRadius: radii.pill,
+    backgroundColor: colors.accent,
+  },
+  newPropertyButton: {
+    marginBottom: space[5],
   },
   heading: {
     ...textStyles.displayXL,
@@ -260,6 +307,11 @@ const styles = StyleSheet.create({
     gap: space[5],
   },
   stateWrap: {
-    marginTop: space[5],
+    // Empty/error states sit in the middle of the remaining screen
+    // height (Screen's scroll content grows to fill, see Screen.tsx),
+    // instead of hugging the top under the header.
+    flex: 1,
+    justifyContent: 'center',
+    paddingVertical: space[6],
   },
 });
