@@ -1,0 +1,1988 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keystone — Nobzo Property Hub Design System</title>
+  <meta name="description" content="Keystone design system for Nobzo Property Hub: palette, type, components, states, and mobile screens.">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: "Gloock";
+      src: url("./assets/fonts/Gloock-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Archivo";
+      src: url("./assets/fonts/Archivo-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --canvas: #F4F1EA;
+      --surface: #FFFFFF;
+      --surface-sunken: #EDE8DE;
+      --skeleton: #E8E2D7;
+
+      --ink: #171513;
+      --ink-secondary: #5C574E;
+      --ink-tertiary: #6E675B;
+
+      --border: #E2DCD0;
+      --border-strong: #D2C9BA;
+
+      --brand: #153D2F;
+      --brand-pressed: #0C2A20;
+      --brand-soft: #E2EBE4;
+
+      --accent: #9C4426;
+      --accent-soft: #F4E5DE;
+
+      --success: #1D7A4B;
+      --success-soft: #E2F0E7;
+      --warning: #8A570C;
+      --warning-soft: #F5EBD8;
+      --danger: #B23A2E;
+      --danger-soft: #F8E4E1;
+      --info: #2C5578;
+      --info-soft: #E4EDF3;
+
+      --overlay: rgba(23, 21, 19, 0.48);
+
+      --font-display: "Gloock", Georgia, "Times New Roman", serif;
+      --font-ui: "Archivo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-pill: 999px;
+
+      --shadow-floating: 0 8px 24px rgba(23, 21, 19, 0.12);
+      --shadow-device: 0 24px 60px rgba(23, 21, 19, 0.14);
+
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --fast: 120ms;
+      --base: 220ms;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      caret-color: var(--accent);
+      scrollbar-color: var(--border-strong) var(--canvas);
+    }
+
+    ::selection {
+      background: var(--brand-soft);
+      color: var(--ink);
+    }
+
+    body::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    body::-webkit-scrollbar-track {
+      background: var(--canvas);
+    }
+
+    body::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border: 3px solid var(--canvas);
+      border-radius: var(--radius-pill);
+    }
+
+    a {
+      color: var(--brand);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--brand-pressed);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p,
+    figure {
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 0;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-brand {
+      font-family: var(--font-display);
+      font-size: 22px;
+      line-height: 1;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .site-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-secondary);
+      font-size: 12px;
+    }
+
+    .site-meta span + span::before {
+      content: "";
+      display: inline-block;
+      width: 3px;
+      height: 3px;
+      margin-right: 10px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      vertical-align: middle;
+    }
+
+    .intro {
+      padding: 72px 0 48px;
+    }
+
+    .intro h1 {
+      max-width: 760px;
+      font-family: var(--font-display);
+      font-size: clamp(52px, 8vw, 88px);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .intro p {
+      max-width: 620px;
+      margin-top: 24px;
+      color: var(--ink-secondary);
+      font-size: 18px;
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+
+    .intro-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-tertiary);
+      font-size: 12px;
+    }
+
+    .intro-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .contents {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding: 16px 0 20px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contents a {
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contents a:hover {
+      color: var(--ink);
+    }
+
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 74px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 42px);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    .section-head p {
+      max-width: 520px;
+      color: var(--ink-secondary);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 40px;
+      margin-top: 8px;
+    }
+
+    .principle {
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .principle strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .principle span {
+      color: var(--ink-secondary);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px 16px;
+    }
+
+    .swatch {
+      min-width: 0;
+    }
+
+    .swatch-color {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 8px;
+      height: 76px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .swatch-color--dark {
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .swatch-name {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .swatch-role {
+      margin-top: 2px;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .contrast-note {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 64px;
+    }
+
+    .display-specimen {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .display-specimen + .display-specimen {
+      padding-top: 24px;
+    }
+
+    .specimen-xl {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5vw, 64px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .specimen-lg {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .specimen-price {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 32px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .token-caption {
+      display: block;
+      margin-top: 8px;
+      color: var(--ink-tertiary);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .ui-specimens {
+      border-top: 1px solid var(--border);
+    }
+
+    .ui-specimen {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ui-specimen dt {
+      color: var(--ink-tertiary);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .ui-specimen dd {
+      margin: 0;
+    }
+
+    .ui-title {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 24px;
+    }
+
+    .ui-body {
+      max-width: 46ch;
+      color: var(--ink-secondary);
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .ui-label {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 18px;
+    }
+
+    .ui-caption {
+      color: var(--ink-tertiary);
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .spec-sheet {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 32px;
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+
+    .spec-cell {
+      padding: 16px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-cell span {
+      display: block;
+      color: var(--ink-tertiary);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .spec-cell strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 18px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .foundations {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      gap: 40px;
+    }
+
+    .foundation h3 {
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .space-scale {
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      min-height: 90px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .space-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-tertiary);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .space-bar {
+      width: 18px;
+      background: var(--brand);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .radius-row {
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .radius-sample {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      background: var(--brand-soft);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .depth-row {
+      display: grid;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .depth-sample {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      padding: 12px;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .depth-sample--border {
+      border: 1px solid var(--border);
+    }
+
+    .depth-sample--shadow {
+      box-shadow: var(--shadow-floating);
+    }
+
+    .depth-sample span {
+      color: var(--ink-tertiary);
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    .workbench {
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .workbench-section + .workbench-section {
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .workbench h3 {
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .component-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 18px;
+      cursor: pointer;
+      transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+    }
+
+    .button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .button--primary {
+      background: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .button--primary:hover:not(:disabled) {
+      background: var(--brand-pressed);
+    }
+
+    .button--secondary {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .button--secondary:hover:not(:disabled) {
+      border-color: var(--ink-tertiary);
+    }
+
+    .button--ghost {
+      background: transparent;
+      color: var(--brand);
+    }
+
+    .button--ghost:hover:not(:disabled) {
+      background: var(--brand-soft);
+    }
+
+    .button--destructive {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .button--destructive:hover:not(:disabled) {
+      background: #922D24;
+    }
+
+    .button:disabled {
+      background: var(--surface-sunken);
+      border-color: transparent;
+      color: var(--ink-tertiary);
+      cursor: not-allowed;
+    }
+
+    .button svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 700ms linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .field-control {
+      position: relative;
+    }
+
+    .field-control svg {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--ink-tertiary);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .field input {
+      width: 100%;
+      height: 52px;
+      padding: 0 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 16px;
+    }
+
+    .field input::placeholder {
+      color: var(--ink-tertiary);
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .field--search input {
+      padding-left: 42px;
+    }
+
+    .field--error input {
+      border-color: var(--danger);
+    }
+
+    .field--error input:focus {
+      border-color: var(--danger);
+      outline-color: var(--danger);
+    }
+
+    .field-error {
+      margin-top: 6px;
+      color: var(--danger);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+    }
+
+    .chip:hover {
+      border-color: var(--ink-tertiary);
+      color: var(--ink);
+    }
+
+    .chip.is-selected {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .badge--available {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge--sale {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge--rent {
+      background: var(--surface-sunken);
+      color: var(--ink-secondary);
+    }
+
+    .badge--rented {
+      background: var(--info-soft);
+      color: var(--info);
+    }
+
+    .badge--sold {
+      background: var(--surface-sunken);
+      color: var(--ink-tertiary);
+    }
+
+    .states-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .state-col h3 {
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .state-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 260px;
+      padding: 24px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+    }
+
+    .state-panel--empty {
+      border: 1px dashed var(--border-strong);
+    }
+
+    .state-panel--error {
+      border: 1px solid var(--border);
+    }
+
+    .state-panel svg {
+      width: 32px;
+      height: 32px;
+      margin-bottom: 20px;
+      color: var(--ink-tertiary);
+    }
+
+    .state-panel--error svg {
+      color: var(--danger);
+    }
+
+    .state-panel h4 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .state-panel p {
+      max-width: 30ch;
+      margin-bottom: 20px;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .state-panel .button {
+      margin-top: auto;
+    }
+
+    .skeleton-card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 6px;
+    }
+
+    .skeleton-image {
+      height: 148px;
+      border-radius: var(--radius-md);
+      background: var(--surface-sunken);
+    }
+
+    .skeleton-body {
+      padding: 12px 8px 8px;
+    }
+
+    .skeleton-line {
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--skeleton);
+    }
+
+    .skeleton-line + .skeleton-line {
+      margin-top: 8px;
+    }
+
+    .skeleton-line--price {
+      width: 46%;
+      height: 16px;
+    }
+
+    .skeleton-line--title {
+      width: 72%;
+      height: 12px;
+    }
+
+    .skeleton-line--meta {
+      width: 58%;
+    }
+
+    .skeleton-card .skeleton-image,
+    .skeleton-card .skeleton-line {
+      animation: pulse 1.4s var(--ease) infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .screens {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px;
+      align-items: start;
+    }
+
+    .screen-figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .screen-figure figcaption {
+      color: var(--ink-tertiary);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .phone {
+      position: relative;
+      width: min(390px, 100%);
+      aspect-ratio: 390 / 844;
+      overflow: hidden;
+      background: var(--canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: 36px;
+      padding: 6px;
+      box-shadow: var(--shadow-device);
+    }
+
+    .phone-screen {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      background: var(--canvas);
+      border-radius: 31px;
+      color: var(--ink);
+      font-family: var(--font-ui);
+    }
+
+    .app-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 54px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      flex: 0 0 auto;
+    }
+
+    .app-wordmark {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+
+    .app-bar-meta {
+      color: var(--ink-tertiary);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .app-content {
+      flex: 1;
+      padding: 18px 20px 0;
+      overflow: hidden;
+    }
+
+    .app-heading {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+
+    .app-count {
+      margin-top: 6px;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      line-height: 18px;
+    }
+
+    .app-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      margin-top: 16px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--ink-tertiary);
+      font-size: 12px;
+    }
+
+    .app-search svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+    }
+
+    .app-chips {
+      display: flex;
+      gap: 7px;
+      margin: 12px 0 16px;
+      overflow: hidden;
+    }
+
+    .app-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .app-chip.is-selected {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .app-card {
+      position: relative;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .app-card + .app-card {
+      margin-top: 12px;
+    }
+
+    .app-card-media {
+      position: relative;
+      height: 148px;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: var(--surface-sunken);
+    }
+
+    .app-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .app-card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+    }
+
+    .app-card-body {
+      padding: 10px 8px 6px;
+    }
+
+    .app-card-price {
+      font-family: var(--font-display);
+      font-size: 21px;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-card-title {
+      margin-top: 2px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .app-card-location {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+      color: var(--ink-secondary);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .app-card-location svg {
+      width: 12px;
+      height: 12px;
+      flex: 0 0 auto;
+    }
+
+    .app-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-tertiary);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-card-meta svg {
+      width: 12px;
+      height: 12px;
+      flex: 0 0 auto;
+    }
+
+    .app-card-meta .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    .meta-dot {
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .detail-hero {
+      position: relative;
+      height: 300px;
+      flex: 0 0 auto;
+      background: var(--surface-sunken);
+    }
+
+    .detail-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .icon-button {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-floating);
+    }
+
+    .detail-back {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+    }
+
+    .detail-back svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .detail-counter {
+      position: absolute;
+      right: 14px;
+      bottom: 38px;
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-floating);
+    }
+
+    .detail-sheet {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      margin-top: -24px;
+      padding: 20px;
+      background: var(--surface);
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    }
+
+    .detail-title {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .detail-location {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      color: var(--ink-secondary);
+      font-size: 11px;
+    }
+
+    .detail-location svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .detail-price-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .detail-price {
+      font-family: var(--font-display);
+      font-size: 25px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-badges {
+      display: flex;
+      gap: 6px;
+      padding-bottom: 2px;
+    }
+
+    .detail-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+
+    .detail-spec {
+      padding: 10px 12px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-spec span {
+      display: block;
+      color: var(--ink-tertiary);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .detail-spec strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-description {
+      margin-top: 16px;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .detail-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-tertiary);
+      font-size: 11px;
+    }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 32px 0 0;
+      color: var(--ink-tertiary);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .footer a {
+      color: var(--ink-secondary);
+    }
+
+    .footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 900px) {
+      .palette-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .type-grid,
+      .foundations,
+      .screens {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .states-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .section-head h2 {
+        white-space: normal;
+      }
+
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 0 16px 56px;
+      }
+
+      .site-header {
+        padding: 14px 0;
+      }
+
+      .site-meta {
+        display: none;
+      }
+
+      .intro {
+        padding: 48px 0 32px;
+      }
+
+      .intro p {
+        font-size: 16px;
+      }
+
+      .intro-meta {
+        gap: 8px 16px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .principles {
+        grid-template-columns: 1fr;
+      }
+
+      .palette-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .swatch-color {
+        height: 60px;
+      }
+
+      .workbench {
+        padding: 20px;
+      }
+
+      .ui-specimen {
+        grid-template-columns: 96px minmax(0, 1fr);
+      }
+
+      .screens {
+        gap: 32px;
+      }
+
+      .phone {
+        border-radius: 32px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .palette-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .skeleton-card .skeleton-image,
+      .skeleton-card .skeleton-line {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-brand" href="#top">Keystone</a>
+      <div class="site-meta">
+        <span>Nobzo Property Hub</span>
+        <span>Design system 0.1</span>
+        <span>Phase 0</span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="intro-title">
+        <h1 id="intro-title">A warm, editorial system for property.</h1>
+        <p>Keystone gives Nobzo Property Hub its voice: limestone and ink, forest actions, laterite annotations, Gloock for names and prices, Archivo for everything a person operates. The interface should feel like a well-made estate brochure that happens to be an app.</p>
+        <div class="intro-meta">
+          <span><strong>Direction:</strong> warm editorial, refined</span>
+          <span><strong>Display:</strong> Gloock</span>
+          <span><strong>UI:</strong> Archivo</span>
+          <span><strong>Platform:</strong> iOS + Android</span>
+        </div>
+      </section>
+
+      <nav class="contents" aria-label="Sections">
+        <a href="#principles">Principles</a>
+        <a href="#palette">Palette</a>
+        <a href="#type">Type</a>
+        <a href="#foundations">Foundations</a>
+        <a href="#components">Components</a>
+        <a href="#states">States</a>
+        <a href="#screens">Screens</a>
+      </nav>
+
+      <section class="section" id="principles" aria-labelledby="principles-title">
+        <div class="section-head">
+          <h2 id="principles-title">Principles</h2>
+          <p>Six rules that keep the interface calm, legible, and specific to property. They are constraints, not decoration.</p>
+        </div>
+        <div class="principles">
+          <div class="principle">
+            <strong>Photography first</strong>
+            <span>The listing image is the largest, most detailed element. The interface never competes with it.</span>
+          </div>
+          <div class="principle">
+            <strong>One accent, used for meaning</strong>
+            <span>Forest is for actions. Laterite is for annotation and emphasis. Semantic colour only carries status.</span>
+          </div>
+          <div class="principle">
+            <strong>Borders and space, not shadows</strong>
+            <span>Cards use a hairline border. Shadows belong to floating controls only.</span>
+          </div>
+          <div class="principle">
+            <strong>Editorial hierarchy, functional UI</strong>
+            <span>Gloock for names and prices; Archivo for controls, labels, and data. Never the reverse.</span>
+          </div>
+          <div class="principle">
+            <strong>Motion explains</strong>
+            <span>One authored moment per surface, not an identical entrance on every card.</span>
+          </div>
+          <div class="principle">
+            <strong>Accessible is premium</strong>
+            <span>Contrast, touch targets, dynamic type, and reduced motion are part of the finish.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="palette" aria-labelledby="palette-title">
+        <div class="section-head">
+          <h2 id="palette-title">Palette</h2>
+          <p>A warm limestone ground keeps the photography from feeling clinical. Forest carries actions; laterite carries annotation. State colours are reserved for meaning.</p>
+        </div>
+
+        <div class="palette-grid">
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--canvas);">#F4F1EA</div>
+            <div class="swatch-name">Canvas</div>
+            <div class="swatch-role">App background</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--surface);">#FFFFFF</div>
+            <div class="swatch-name">Surface</div>
+            <div class="swatch-role">Cards, sheets, inputs</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--surface-sunken);">#EDE8DE</div>
+            <div class="swatch-name">Surface sunken</div>
+            <div class="swatch-role">Image placeholders</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--skeleton);">#E8E2D7</div>
+            <div class="swatch-name">Skeleton</div>
+            <div class="swatch-role">Loading blocks</div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch-color swatch-color--dark" style="background: var(--ink);">#171513</div>
+            <div class="swatch-name">Ink</div>
+            <div class="swatch-role">Primary text</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color swatch-color--dark" style="background: var(--ink-secondary);">#5C574E</div>
+            <div class="swatch-name">Ink secondary</div>
+            <div class="swatch-role">Supporting text</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color swatch-color--dark" style="background: var(--ink-tertiary);">#6E675B</div>
+            <div class="swatch-name">Ink tertiary</div>
+            <div class="swatch-role">Captions, metadata</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--border);">#E2DCD0</div>
+            <div class="swatch-name">Border</div>
+            <div class="swatch-role">Hairlines, card outlines</div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--border-strong);">#D2C9BA</div>
+            <div class="swatch-name">Border strong</div>
+            <div class="swatch-role">Inputs, stronger dividers</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color swatch-color--dark" style="background: var(--brand);">#153D2F</div>
+            <div class="swatch-name">Brand</div>
+            <div class="swatch-role">Primary actions, links</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color swatch-color--dark" style="background: var(--brand-pressed);">#0C2A20</div>
+            <div class="swatch-name">Brand pressed</div>
+            <div class="swatch-role">Pressed primary</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--brand-soft);">#E2EBE4</div>
+            <div class="swatch-name">Brand soft</div>
+            <div class="swatch-role">Selected chips, soft fills</div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch-color swatch-color--dark" style="background: var(--accent);">#9C4426</div>
+            <div class="swatch-name">Accent</div>
+            <div class="swatch-role">Laterite: emphasis, focus</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--accent-soft);">#F4E5DE</div>
+            <div class="swatch-name">Accent soft</div>
+            <div class="swatch-role">“For sale” badges</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--success-soft);">#E2F0E7</div>
+            <div class="swatch-name">Success soft</div>
+            <div class="swatch-role">Available badge background</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color swatch-color--dark" style="background: var(--success);">#1D7A4B</div>
+            <div class="swatch-name">Success</div>
+            <div class="swatch-role">Available status</div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch-color swatch-color--dark" style="background: var(--warning);">#8A570C</div>
+            <div class="swatch-name">Warning</div>
+            <div class="swatch-role">Attention needed</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color swatch-color--dark" style="background: var(--danger);">#B23A2E</div>
+            <div class="swatch-name">Danger</div>
+            <div class="swatch-role">Errors, destructive</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color swatch-color--dark" style="background: var(--info);">#2C5578</div>
+            <div class="swatch-name">Info</div>
+            <div class="swatch-role">Rented / informational</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--overlay);">rgba</div>
+            <div class="swatch-name">Overlay</div>
+            <div class="swatch-role">Only scrims that protect text</div>
+          </div>
+        </div>
+
+        <p class="contrast-note">AA checked: ink on canvas ≈ 15:1 · white on brand ≈ 12:1 · laterite on white ≈ 6.4:1 · tertiary on canvas ≈ 4.5:1. Tertiary is for captions only, never body copy. No gradients, no glass, no coloured side borders.</p>
+      </section>
+
+      <section class="section" id="type" aria-labelledby="type-title">
+        <div class="section-head">
+          <h2 id="type-title">Type</h2>
+          <p>Gloock carries the editorial voice: property names, screen titles, prices. Archivo keeps controls, labels, and data precise. Spec values use tabular numerals.</p>
+        </div>
+
+        <div class="type-grid">
+          <div>
+            <div class="display-specimen">
+              <div class="specimen-xl">Available homes</div>
+              <span class="token-caption">Display XL · Gloock 36 / 40 · -0.02em</span>
+            </div>
+            <div class="display-specimen">
+              <div class="specimen-lg">4-Bedroom Duplex, Lekki Phase 1</div>
+              <span class="token-caption">Display L · Gloock 30 / 36 · -0.02em</span>
+            </div>
+            <div class="display-specimen">
+              <div class="specimen-price">₦250,000,000</div>
+              <span class="token-caption">Price · Gloock 26 / 32 · tabular numerals</span>
+            </div>
+            <div class="spec-sheet" aria-label="Spec sheet example">
+              <div class="spec-cell"><span>Bedrooms</span><strong>4</strong></div>
+              <div class="spec-cell"><span>Bathrooms</span><strong>5</strong></div>
+              <div class="spec-cell"><span>Area</span><strong>420 m²</strong></div>
+              <div class="spec-cell"><span>Type</span><strong>Duplex</strong></div>
+            </div>
+          </div>
+
+          <div>
+            <dl class="ui-specimens">
+              <div class="ui-specimen">
+                <dt>Title</dt>
+                <dd class="ui-title">4-Bedroom Duplex</dd>
+              </div>
+              <div class="ui-specimen">
+                <dt>Body</dt>
+                <dd class="ui-body">A bright, recently renovated duplex with a private garden, generous living space, and secure parking for three cars.</dd>
+              </div>
+              <div class="ui-specimen">
+                <dt>Label</dt>
+                <dd class="ui-label">View property</dd>
+              </div>
+              <div class="ui-specimen">
+                <dt>Caption</dt>
+                <dd class="ui-caption">Listed 2 days ago · Lekki Phase 1, Lagos</dd>
+              </div>
+              <div class="ui-specimen">
+                <dt>Overline</dt>
+                <dd class="ui-label" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-tertiary);">Spec labels only</dd>
+              </div>
+            </dl>
+            <p class="contrast-note" style="margin-top: 20px;">The overline token labels content inside a spec sheet or badge. It is never an eyebrow above a page heading.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="foundations" aria-labelledby="foundations-title">
+        <div class="section-head">
+          <h2 id="foundations-title">Foundations</h2>
+          <p>A 4-pixel rhythm, restrained radii, and a single elevation rule keep the interface coherent as it grows.</p>
+        </div>
+
+        <div class="foundations">
+          <div class="foundation">
+            <h3>Spacing</h3>
+            <div class="space-scale" aria-label="Spacing scale">
+              <div class="space-unit"><div class="space-bar" style="height: 4px;"></div>4</div>
+              <div class="space-unit"><div class="space-bar" style="height: 8px;"></div>8</div>
+              <div class="space-unit"><div class="space-bar" style="height: 12px;"></div>12</div>
+              <div class="space-unit"><div class="space-bar" style="height: 16px;"></div>16</div>
+              <div class="space-unit"><div class="space-bar" style="height: 24px;"></div>24</div>
+              <div class="space-unit"><div class="space-bar" style="height: 32px;"></div>32</div>
+              <div class="space-unit"><div class="space-bar" style="height: 48px;"></div>48</div>
+              <div class="space-unit"><div class="space-bar" style="height: 64px;"></div>64</div>
+            </div>
+            <p class="contrast-note" style="margin-top: 12px;">Gutter 20 · card gap 20 · section gap 32.</p>
+          </div>
+
+          <div class="foundation">
+            <h3>Radius</h3>
+            <div class="radius-row">
+              <div class="radius-sample" style="border-radius: 8px;">8</div>
+              <div class="radius-sample" style="border-radius: 12px;">12</div>
+              <div class="radius-sample" style="border-radius: 16px;">16</div>
+              <div class="radius-sample" style="border-radius: 999px; width: 72px;">999</div>
+            </div>
+            <p class="contrast-note" style="margin-top: 12px;">Cards 16 · inputs and buttons 12 · pills for small controls. No card radius above 16.</p>
+          </div>
+
+          <div class="foundation">
+            <h3>Depth</h3>
+            <div class="depth-row">
+              <div class="depth-sample depth-sample--border">Card border <span>1px · no shadow</span></div>
+              <div class="depth-sample depth-sample--shadow">Floating control <span>shadow · no border</span></div>
+            </div>
+            <p class="contrast-note" style="margin-top: 12px;">Declare elevation once. A border under a wide soft shadow is a ghost card.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="components" aria-labelledby="components-title">
+        <div class="section-head">
+          <h2 id="components-title">Components</h2>
+          <p>Controls are standard and familiar. The world enters through type, palette, density, and the spec-sheet move, never through a costume.</p>
+        </div>
+
+        <div class="workbench">
+          <div class="workbench-section">
+            <h3>Buttons</h3>
+            <div class="component-row">
+              <button class="button button--primary" type="button">
+                View property
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+              <button class="button button--secondary" type="button">Clear filters</button>
+              <button class="button button--ghost" type="button">Cancel</button>
+              <button class="button button--destructive" type="button">Delete</button>
+              <button class="button" type="button" disabled>Unavailable</button>
+              <button class="button button--primary" type="button" aria-busy="true">
+                <span class="spinner" aria-hidden="true"></span>
+                Saving…
+              </button>
+            </div>
+          </div>
+
+          <div class="workbench-section">
+            <h3>Inputs</h3>
+            <div class="field-grid">
+              <div class="field field--search">
+                <label for="search-demo">Search properties</label>
+                <div class="field-control">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <input id="search-demo" type="search" placeholder="Lekki, Ikoyi, Abuja">
+                </div>
+              </div>
+              <div class="field field--error">
+                <label for="email-demo">Email address</label>
+                <div class="field-control">
+                  <input id="email-demo" type="email" value="not-an-email" aria-invalid="true" aria-describedby="email-error">
+                </div>
+                <p class="field-error" id="email-error">Enter a valid email address.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="workbench-section">
+            <h3>Chips and badges</h3>
+            <div class="chip-row" role="group" aria-label="Property type filters">
+              <button class="chip is-selected" type="button" aria-pressed="true">All</button>
+              <button class="chip" type="button" aria-pressed="false">Apartments</button>
+              <button class="chip" type="button" aria-pressed="false">Houses</button>
+              <button class="chip" type="button" aria-pressed="false">Duplexes</button>
+            </div>
+            <div class="badge-row" style="margin-top: 16px;">
+              <span class="badge badge--available">Available</span>
+              <span class="badge badge--sale">For sale</span>
+              <span class="badge badge--rent">For rent</span>
+              <span class="badge badge--rented">Rented</span>
+              <span class="badge badge--sold">Sold</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="states" aria-labelledby="states-title">
+        <div class="section-head">
+          <h2 id="states-title">States</h2>
+          <p>Loading, empty, and error are designed, not left to chance. Each state names what happened and what the person can do next.</p>
+        </div>
+
+        <div class="states-grid">
+          <div class="state-col">
+            <h3>Loading</h3>
+            <div class="skeleton-card" aria-hidden="true">
+              <div class="skeleton-image"></div>
+              <div class="skeleton-body">
+                <div class="skeleton-line skeleton-line--price"></div>
+                <div class="skeleton-line skeleton-line--title"></div>
+                <div class="skeleton-line skeleton-line--meta"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="state-col">
+            <h3>Empty</h3>
+            <div class="state-panel state-panel--empty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>
+              <h4>No properties match your filters</h4>
+              <p>Try a different location, or clear the filters to see everything available.</p>
+              <button class="button button--secondary" type="button">Clear filters</button>
+            </div>
+          </div>
+
+          <div class="state-col">
+            <h3>Error</h3>
+            <div class="state-panel state-panel--error">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+              <h4>We couldn't load properties</h4>
+              <p>Check your connection and try again. Your filters are still here.</p>
+              <button class="button button--primary" type="button">Try again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="screens" aria-labelledby="screens-title">
+        <div class="section-head">
+          <h2 id="screens-title">Screens</h2>
+          <p>Two working surfaces carry the assessment: a listing that gets out of the photography's way, and a detail that reads like a precise estate schedule.</p>
+        </div>
+
+        <div class="screens">
+          <figure class="screen-figure">
+            <div class="phone" aria-hidden="true">
+              <div class="phone-screen">
+                <div class="app-bar">
+                  <div class="app-wordmark">NOBZO</div>
+                  <div class="app-bar-meta">12 homes</div>
+                </div>
+                <div class="app-content">
+                  <div class="app-heading">Available homes</div>
+                  <div class="app-count">12 properties in Lagos and Abuja</div>
+
+                  <div class="app-search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <span>Lekki, Ikoyi, Abuja</span>
+                  </div>
+
+                  <div class="app-chips">
+                    <span class="app-chip is-selected">All</span>
+                    <span class="app-chip">Apartments</span>
+                    <span class="app-chip">Houses</span>
+                    <span class="app-chip">Duplexes</span>
+                  </div>
+
+                  <article class="app-card">
+                    <div class="app-card-media">
+                      <img src="./assets/images/duplex.jpg" alt="">
+                      <span class="badge badge--sale app-card-badge">For sale</span>
+                    </div>
+                    <div class="app-card-body">
+                      <div class="app-card-price">₦250,000,000</div>
+                      <div class="app-card-title">4-Bedroom Duplex</div>
+                      <div class="app-card-location">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                        Lekki Phase 1, Lagos
+                      </div>
+                      <div class="app-card-meta">
+                        <span class="meta-item">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18"/><path d="M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg>
+                          4 beds
+                        </span>
+                        <span class="meta-dot"></span>
+                        <span class="meta-item">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3Z"/><path d="M6 12V5a2 2 0 0 1 2-2h1"/></svg>
+                          5 baths
+                        </span>
+                        <span class="meta-dot"></span>
+                        <span class="meta-item">420 m²</span>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="app-card">
+                    <div class="app-card-media">
+                      <img src="./assets/images/exterior.jpg" alt="">
+                      <span class="badge badge--sale app-card-badge">For sale</span>
+                    </div>
+                    <div class="app-card-body">
+                      <div class="app-card-price">₦420,000,000</div>
+                      <div class="app-card-title">5-Bedroom House</div>
+                      <div class="app-card-location">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                        Maitama, Abuja
+                      </div>
+                      <div class="app-card-meta">
+                        <span class="meta-item">5 beds</span>
+                        <span class="meta-dot"></span>
+                        <span class="meta-item">6 baths</span>
+                        <span class="meta-dot"></span>
+                        <span class="meta-item">650 m²</span>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+            <figcaption>Listing — available homes. Static preview.</figcaption>
+          </figure>
+
+          <figure class="screen-figure">
+            <div class="phone" aria-hidden="true">
+              <div class="phone-screen">
+                <div class="detail-hero">
+                  <img src="./assets/images/duplex.jpg" alt="">
+                  <div class="icon-button detail-back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                  </div>
+                  <div class="detail-counter">1 / 4</div>
+                </div>
+
+                <div class="detail-sheet">
+                  <div class="detail-title">4-Bedroom Duplex, Lekki Phase 1</div>
+                  <div class="detail-location">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                    Lekki Phase 1, Lagos
+                  </div>
+
+                  <div class="detail-price-row">
+                    <div class="detail-price">₦250,000,000</div>
+                    <div class="detail-badges">
+                      <span class="badge badge--sale">For sale</span>
+                      <span class="badge badge--rent">Duplex</span>
+                    </div>
+                  </div>
+
+                  <div class="detail-specs">
+                    <div class="detail-spec"><span>Bedrooms</span><strong>4</strong></div>
+                    <div class="detail-spec"><span>Bathrooms</span><strong>5</strong></div>
+                    <div class="detail-spec"><span>Area</span><strong>420 m²</strong></div>
+                    <div class="detail-spec"><span>Type</span><strong>Duplex</strong></div>
+                  </div>
+
+                  <p class="detail-description">A bright, recently renovated duplex with a private garden, generous living space, and secure parking for three cars. The main suite opens onto a quiet terrace; the kitchen is finished in stone and warm timber.</p>
+                  <div class="detail-note">Listed 2 days ago</div>
+                </div>
+              </div>
+            </div>
+            <figcaption>Detail — gallery, spec sheet, description. Static preview.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>Keystone 0.1 · Nobzo Property Hub · Phase 0 design reference</div>
+      <div>Gloock and Archivo · SIL Open Font License · Photography from <a href="https://unsplash.com" rel="noreferrer">Unsplash</a></div>
+    </footer>
+  </div>
+</body>
+</html>

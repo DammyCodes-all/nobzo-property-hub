@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "docs/design-system.html"
+        ],
+        "createdAt": "2026-12-16T10:19:00.798Z",
+        "reason": "Approved Keystone direction: the warm limestone canvas is deliberate and paired with forest actions, laterite accents and Gloock, not the reflex cream/serif/terracotta cluster."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/design-system.html"
+        ],
+        "createdAt": "2026-12-16T10:19:07.091Z",
+        "reason": "Remaining hits are the two full-bleed image wells and the device frame, whose children are photographs, not text. The text containers (app bar, search field, phone frame) carry real insets."
+      }
+    ]
+  }
+}
