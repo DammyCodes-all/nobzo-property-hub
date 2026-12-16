@@ -13,6 +13,7 @@ import {
 import { Gloock_400Regular } from '@expo-google-fonts/gloock';
 
 import { queryClient } from '@/lib/queryClient';
+import { AuthProvider } from '@/lib/auth';
 import { colors } from '@/theme';
 
 // Hold the splash screen until fonts are ready (or failed — then render anyway
@@ -40,13 +41,15 @@ export default function RootLayout() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <StatusBar style="light" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: colors.canvas },
-        }}
-      />
+      <AuthProvider>
+        <StatusBar style="light" />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.canvas },
+          }}
+        />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
