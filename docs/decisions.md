@@ -121,3 +121,5 @@ Short architecture decision records. Each entry states the context, the decision
 **Decision:** Keep the warm editorial premise but use Gloock for display and Archivo for UI, a deeper laterite accent, border-only cards, and no eyebrow above headings. The internal system name is Keystone. The app name is Nobzo Property Hub.
 
 **Consequence:** The interface stays warm and property-focused without reading as a stock AI aesthetic. All UI work follows `docs/design-system.md`. The design preview is `docs/design-system.html`.
+
+**Revision (user review, same day):** White surfaces on the cream ground read as summery, so Keystone moved to a dark architectural palette (deep warm-charcoal canvas, ivory foreground, forest selection, lightened laterite, dark-tinted state badges) while keeping Gloock/Archivo. The boxed spec grid was replaced with an open spec rail — values measured along a hairline with end ticks and hairline dividers, no cell boxes. Typography unchanged; tokens updated in `docs/design-system.md` and `docs/design-system.html`.

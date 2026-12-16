@@ -57,13 +57,12 @@ nobzo-property-hub/
 │   ├── .env.example
 │   └── package.json
 └── mobile/                      # Phase 5
-    ├── app/
-    ├── src/
-    │   ├── api/
-    │   ├── components/
-    │   ├── hooks/
-    │   ├── lib/
-    │   └── theme/
+    └── src/
+        ├── app/                 # Expo Router routes
+        ├── components/
+        ├── hooks/
+        ├── lib/
+        └── theme/
     ├── assets/
     ├── app.config.ts
     └── package.json
