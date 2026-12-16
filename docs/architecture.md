@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Phase 0 design. The backend and mobile apps are implemented in later phases.
+Status: implemented. Backend phases 1–4 and mobile phases 5–7 are built and verified; see `docs/assessment-checklist.md` for the requirement map.
 
 ## System overview
 
@@ -231,8 +231,8 @@ Success responses use `{ "data": ... }`; lists add `meta`. Errors use a flat env
 - Keystone tokens in `src/theme/`; plain `StyleSheet`; no UI kit, no state library, no NativeWind.
 - API base URL from `EXPO_PUBLIC_API_URL`. Document `localhost` (iOS simulator), `10.0.2.2` (Android emulator), and the machine's LAN IP (physical device).
 - Phone-first layout; two-column listing on tablets (≥700px) with a maximum content width.
-- Read-only: no login UI in v1.
+- Auth session in `src/lib/auth.tsx`: the access token is held in memory for API calls and persisted with SecureStore on phones (web build: `localStorage`, demo only). The profile icon opens login/register; signed-in admins additionally get New/Edit/Delete UI (`AdminGate` hides forms from non-admins, and the server enforces the same rule with 403).
 
 ## Out of scope for v1
 
-File uploads, refresh tokens, password reset, email verification, mobile login, admin CRUD UI, soft delete, audit logs, multi-tenancy, payments, favourites, messaging, deployment automation. Each is listed in the assessment checklist as a deliberate boundary.
+File uploads (including picking photos from the gallery; listing photos are pasted URLs), refresh tokens, password reset, email verification, soft delete, audit logs, multi-tenancy, payments, favourites, messaging, deployment automation. Each is listed in the assessment checklist as a deliberate boundary.
