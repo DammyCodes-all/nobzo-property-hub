@@ -1,31 +1,31 @@
 # Keystone Design System
 
-Keystone is the design system for **Nobzo Property Hub**. It is dark and architectural: a deep warm-charcoal ground, ivory type, photography lit against the dark. The interface should feel like an architectural model viewed in the evening — photography first, everything else quiet, no decorative noise. (An earlier light version — white surfaces on cream — was revised after user review because it read as summery.)
+Keystone is the design system for **Nobzo Property Hub**. It is dark: a deep warm-charcoal background, ivory text, and property photos lit against the dark. Think of an architectural model seen in the evening. The photos come first. Everything else stays quiet, with no decoration for its own sake. (An earlier light version, white surfaces on cream, was dropped after user review because it felt summery.)
 
 Visual preview: [`design-system.html`](./design-system.html)
 
 ## Direction
 
-**Thesis.** A property browser that earns trust through clarity and material restraint, not through dashboard chrome. It refuses the generic SaaS card grid and the stock “premium real estate” palette.
+This app earns trust by being clear and holding back, not by looking like a busy dashboard. It avoids the standard card grid that every SaaS product uses, and it avoids the usual shiny "premium estate agent" colours.
 
-**Own-world.** Deep warm-charcoal ground, ivory ink, dominant laterite for primary actions and selection. Gloock gives property names and prices an editorial voice; Archivo keeps controls, labels, and data precise. Cards are framed photographs: a one-pixel border lighter than the ground, an inset image, no shadow. Details measure the home along an open spec rail — a hairline with dimension ticks — instead of a boxed table.
+The look itself: deep warm-charcoal background, ivory text, and laterite orange for main buttons and selections. Gloock gives property names and prices their character. Archivo keeps controls, labels and numbers precise. Cards are framed photos: a one-pixel border slightly lighter than the background, the image inset inside it, no shadow. On the detail page, the facts sit along an open measuring line (a hairline with end ticks, like dimension marks on a floor plan) instead of inside a boxed table.
 
-**Story.** The visitor lands on a working listing screen, understands price, location, and size at a glance, and opens a property with confidence. Administrators get the same clarity in Swagger; the design system does not pretend there is an admin UI.
+The story on screen: a visitor lands on the listing, understands the price, location and size at a glance, and opens a property feeling sure of what they will find. Admins get the same clarity in the app, where they can add, edit and delete listings.
 
-**First viewport.** A compact brand line at the top, the display heading “Available homes,” an inline property count, a search field, property-type chips, and the first property card beginning above the fold. No hero image, no eyebrow label, no metric block.
+First screen: a compact brand line, the heading "Available homes," a small property count, a search field, property-type filters, and the first card starting right there. No big hero image, no small label above the heading, no block of statistics.
 
-**Form.** Dark architectural editorial, refined after user review. The direction was approved by the user; no concept-seed roll was run.
+Form: dark, architectural and editorial, refined after user review. The user approved this direction.
 
-**Finish.** Unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+Finish: a design is not finished until it has been looked at again, written down, and every photo in the app knows where it came from.
 
 ## Principles
 
-1. **Photography first.** The listing image is the largest, most detailed element on the card. The interface does not compete with it.
-2. **One accent, used for meaning.** Laterite carries the primary action and selection — the one dominant colour, so the button to tap is never in doubt. Semantic colors only carry status.
-3. **Borders and space, not shadows.** Cards use a hairline border lighter than the ground. Shadows belong to floating controls only.
-4. **Editorial hierarchy, functional UI.** Gloock for names and prices; Archivo for everything a person operates. Never the reverse.
-5. **Motion explains.** One authored moment per surface, not an identical entrance on every card.
-6. **Accessible is premium.** Contrast, touch targets, dynamic type, and reduced motion are part of the finish.
+1. Photos first. The listing photo is the biggest, most detailed thing on the card. The interface does not compete with it.
+2. One accent colour, used on purpose. Laterite marks the main action and what is selected. It is the one strong colour, so which button to tap is never in doubt. Other colours only carry status (available, sold, error).
+3. Borders and space, not shadows. Cards get a hairline border slightly lighter than the background. Shadows belong only to things that float above the page, like the back button.
+4. Gloock for names and prices, Archivo for everything a person operates. Never the other way round.
+5. Motion explains. One movement per screen, chosen on purpose, not the same entrance animation on every card.
+6. Accessible is part of the finish. Contrast, touch targets, text that can grow, and reduced motion are built in, not added later.
 
 ## Color
 
@@ -57,9 +57,9 @@ All values are CSS hex; React Native receives the same values in `tokens.ts` (Ph
 | `infoSoft` | `#1C2F47` | Info badge background |
 | `overlay` | `rgba(10, 8, 5, 0.52)` | Image scrims only when text needs protection |
 
-Contrast on the dark ground: ink on canvas ≈ 16:1; inkSecondary ≈ 9:1; laterite on canvas ≈ 6.2:1; inkTertiary on canvas ≈ 6:1 and on `surfaceSunken` ≈ 5.9:1. Every badge pairing ≥ 4.9:1. Tertiary is for captions only, never body copy. No white surfaces.
+Contrast on the dark background: ink on canvas is about 16:1. Secondary ink is about 9:1. Laterite on canvas is about 6.2:1. Tertiary ink is about 6:1 on the canvas and 5.9:1 on `surfaceSunken`. Every badge pairing is at least 4.9:1. The standard to pass is AA (the usual accessibility level). Tertiary ink is for captions only, never body text. There are no white surfaces anywhere.
 
-No gradients. No glass or blur. No colored side borders. No shadow-plus-border cards.
+No gradients. No glass or blur effects. No coloured side borders. No cards with both a shadow and a border.
 
 ## Type
 
@@ -82,54 +82,54 @@ UI: **Archivo** (variable; 400/500/600/700).
 
 Rules:
 
-- The overline token is for **labels inside content** (spec rail, badges), never as an eyebrow above a page heading.
-- Prices use Gloock. Spec values use Archivo 600 with `font-variant-numeric: tabular-nums`.
-- Body measure on tablet/web: 65–75 characters. On mobile the screen gutter controls it.
-- Do not use monospace for decoration. Numerals use Archivo tabular figures.
+- The `overline` token (small, spaced-out capital letters) is for labels inside the content, like spec rail labels and badges. Never use it as a small label above a page heading.
+- Prices use Gloock. Spec values use Archivo 600 with fixed-width numbers (`font-variant-numeric: tabular-nums`), so digits line up in columns.
+- Body text on tablet and web runs 65 to 75 characters per line. On mobile, the screen edge padding controls it.
+- Do not use a monospace font for decoration. Numbers use Archivo's fixed-width figures.
 
 ## Space, radius, depth, motion
 
-**Spacing:** 4-based: `4, 8, 12, 16, 20, 24, 32, 40, 48, 64`.
-Screen gutter `20`; card gap `20`; section gap `32`; content max width `720` on tablets.
+Spacing: 4-based: `4, 8, 12, 16, 20, 24, 32, 40, 48, 64`.
+Screen edge padding `20`; card gap `20`; section gap `32`; content max width `720` on tablets.
 
-**Radius:** `8, 10, 12, 16, 999`.
-Cards `16`; buttons and inputs `12`; images inside cards `12`; badges and chips `999`. No card radius above 16.
+Radius (corner rounding): `8, 10, 12, 16, 999`.
+Cards `16`; buttons and inputs `12`; images inside cards `12`; badges and filters `999`. No card radius above 16.
 
-**Depth:** declare elevation once.
+Depth: decide elevation once, in one place.
 - Cards: `1px solid border`, no shadow.
 - Floating controls (back button, sheet handle): shadow only, no border.
 - `shadowFloating`: `0 8px 24px rgba(23, 21, 19, 0.12)`.
 - `shadowDevice` is for the design-preview phone frame only; never inside the app.
-- The detector exception in `.impeccable/config.json` is limited to `docs/design-system.html`: the preview's full-bleed image wells (photographs flush to their containers, not text). It does not apply to app code.
+- The design checker has one exception, limited to `docs/design-system.html`: in the preview, photos sit flush inside their frames (photographs touching their containers, not text). That exception does not apply to app code.
 
-**Motion:**
+Motion:
 - Press: `120ms`, darken or scale to `0.98`.
-- Content enter: `220ms`, opacity + 8px translate.
-- Detail sheet: `280ms`, ease-out.
-- Skeleton: `1400ms` opacity pulse, no gradient shimmer.
-- Easing: `cubic-bezier(0.2, 0.8, 0.2, 1)`.
-- Respect `prefers-reduced-motion` / `AccessibilityInfo.isReduceMotionEnabled`: remove transforms and pulses, keep content visible.
-- One authored moment per surface. The listing cards do not all animate identically; the detail sheet is the signature transition.
+- Content entering: `220ms`, fade in and move up 8px.
+- Detail sheet: `280ms`, ease-out (fast start, gentle stop).
+- Skeleton loading blocks: `1400ms` opacity pulse, no moving gradient.
+- Easing (the speed curve): `cubic-bezier(0.2, 0.8, 0.2, 1)`.
+- Respect reduced motion (`prefers-reduced-motion` on web, `AccessibilityInfo.isReduceMotionEnabled` in the app): remove transforms and pulses, keep the content visible.
+- One chosen movement per screen. Listing cards do not all animate the same way. The detail sheet sliding up is the signature transition.
 
 ## Components
 
 ### Buttons
 
 - Height `48` (default) and `52` (large); radius `12`; label `label` token.
-- **Primary:** laterite (`accent`) background, canvas text, pressed `accentText`. The dominant action colour — one per screen.
-- **Secondary:** surface background, `borderStrong` border, ink text.
-- **Ghost:** transparent, ink text, no border.
-- **Destructive:** danger background, dark label (`#22100B`).
-- **Disabled:** `surfaceSunken` background, `inkTertiary` text, no press state.
-- **Loading:** keep width; replace label with a small spinner and “Working…” for screen readers.
-- Minimum hit area 44×44. No shadows on buttons.
+- Primary: laterite (`accent`) background, canvas text, pressed `accentText`. This is the main action colour. One primary button per screen.
+- Secondary: surface background, `borderStrong` border, ink text.
+- Ghost: transparent, ink text, no border.
+- Destructive (delete): danger background, dark label (`#22100B`).
+- Disabled: `surfaceSunken` background, `inkTertiary` text, no press state.
+- Loading: keep the button the same width. Swap the label for a small spinner, and tell screen readers "Working…".
+- Minimum tap area 44×44. No shadows on buttons.
 
 ### Inputs
 
 - Height `52`, radius `12`, `surface` background, `borderStrong` border.
 - Label above the field, always visible. Placeholder is an example, never the label.
 - Focus: `2px` laterite ring outside the border, no layout shift.
-- Error: danger border plus a caption below; use `aria-invalid` / `accessibilityState`.
+- Error: danger border plus a caption below. Mark the field invalid for screen readers (`aria-invalid` on web, `accessibilityState` in the app).
 - Search is an always-visible full-width field in the listing header: height `44`, radius `12`, `surface` background, `borderStrong` border, laterite focus border. Typing filters live (debounced by the screen); a clear (✕) button appears only when text is present. No pop-open dialog.
 
 ### Chips and badges
@@ -155,7 +155,7 @@ Cards `16`; buttons and inputs `12`; images inside cards `12`; badges and chips 
 
 ### Spec rail (detail)
 
-An open measurement rail, not a table: a hairline with small end ticks (like dimension marks on a floor plan), with specs distributed along it and separated by vertical hairlines — no cell boxes, no outer border. Each spec: overline label + Archivo 600 value at 22px, tabular numerals. Specs: Bedrooms, Bathrooms, Area, Type. On phone widths the labels shorten to Beds/Baths/Area/Type so all four fit on one line; values render at 17px in tight layouts. Null values are omitted from the rail, not shown as “0.”
+An open measuring rail, not a table: a hairline with small end ticks (like dimension marks on a floor plan), with the specs spread along it and separated by vertical hairlines. No cell boxes, no outer border. Each spec is an overline label plus an Archivo 600 value at 22px, with fixed-width numbers. Specs: Bedrooms, Baths, Area, Type. At phone widths the labels shorten to Beds, Baths, Area, Type so all four fit on one line, and values render at 17px in tight layouts. Empty values are left out entirely, never shown as "0."
 
 ### Empty and error states
 
@@ -174,7 +174,7 @@ An open measurement rail, not a table: a hairline with small end ticks (like dim
 
 ### Listing — “Available homes”
 
-1. Compact top bar: `NOBZO` wordmark in Gloock 20/24 — the display face, so the masthead matches the heading and prices; no eyebrow.
+1. Compact top line: `NOBZO` wordmark in Gloock 20/24 (the display face, so the top line matches the heading and prices). No small label above it.
 2. Display heading “Available homes” (Gloock 36/40).
 3. Inline count: “12 properties in Lagos and Abuja” (Archivo 14, secondary).
 4. Full-width search field under the count (height 44); filters as you type, ✕ clears. The top bar holds only the wordmark and the account icon.
@@ -229,12 +229,12 @@ Plain, specific, calm. “Available homes,” “For rent,” “3 bedrooms.” 
 
 ## Implementation mapping
 
-- Phase 5 creates `mobile/src/theme/tokens.ts`, `typography.ts`, and `index.ts` from these tables.
+- Phase 5 created `mobile/src/theme/tokens.ts`, `typography.ts`, and `index.ts` from these tables.
 - Fonts: `@expo-google-fonts/gloock` and `@expo-google-fonts/archivo`, loaded with `expo-font` and `expo-splash-screen`.
-- Icons: Hugeicons (`@hugeicons/react-native` + `@hugeicons/core-free-icons`) behind the shared semantic `Icon` component (`mobile/src/components/Icon.tsx`); one stroke weight (1.8), sizes by context — 12px metadata, 18px actions, 28–40px placeholders.
+- Icons: Hugeicons (`@hugeicons/react-native` + `@hugeicons/core-free-icons`) behind the shared `Icon` component (`mobile/src/components/Icon.tsx`). One stroke weight (1.8) everywhere. Sizes by context: 12px for small metadata, 18px for actions, 28 to 40px for placeholders.
 - Images: `expo-image`.
-- The design preview is documentation, not the app. It uses the same tokens, fonts, and photography so the visual direction can be approved before React Native work begins.
+- The design preview is documentation, not the app. It uses the same colours, fonts and photos, so the look can be checked before any React Native work.
 
 ## Image provenance
 
-The design preview uses Unsplash photographs downloaded into `docs/assets/images/` so the preview is reproducible offline. They are illustrative, not real listings. The seed data in Phase 1 uses the same image URLs.
+The design preview uses Unsplash photos saved into `docs/assets/images/`, so the preview works offline. They are pictures for looking at, not real listings. The seed data from phase 1 uses the same image links.
