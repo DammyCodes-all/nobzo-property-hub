@@ -1,10 +1,10 @@
 # Nobzo Property Hub — Mobile
 
-Expo + React Native client for the property catalogue.
+Expo and React Native app for browsing the property catalogue.
 
-- **Everyone** can browse available properties: search, type filters, pull-to-refresh, infinite scroll, photo gallery detail pages, and loading / error / empty states.
-- **Members** (register or log in in the app) browse with an account; their session persists on the device.
-- **Admins** additionally get **New property** on the home screen and **Edit / Delete** on every detail page — the full create-read-update-delete flow lives in the app. The server enforces the same admin-only rule (members get 403), so the UI is convenience, not the boundary.
+Anyone can browse the available listings. Search, type filters, pull-to-refresh, infinite scroll and the photo gallery on detail pages all work without an account. The loading, error and empty states are handled too.
+
+Signing in adds an account screen, and the session stays on the device. Admins get more: **New property** on the home screen, and **Edit** and **Delete** on detail pages. That covers the full create, read, update and delete flow inside the app. The server checks the same rule, so a member still gets a 403 if they try to write. Hiding the buttons is not what keeps members out.
 
 ## Run
 
