@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
-import { Feather } from '@expo/vector-icons';
+import { Keyboard, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
-import { colors, radii } from '@/theme';
+import { Icon } from '@/components/Icon';
+
+import { colors, radii, space } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
 
 export interface SearchFieldProps {
@@ -13,24 +14,34 @@ export interface SearchFieldProps {
   accessibilityLabel?: string;
 }
 
+/**
+ * Always-visible full-width search field for the listing header.
+ * Typing filters live (the parent debounces); the clear button only
+ * appears once there is text to clear. No pop-open dialog involved.
+ */
 export function SearchField({
   value,
   onChangeText,
   onClear,
   placeholder = 'Lekki, Ikoyi, Abuja',
-  accessibilityLabel = 'Search properties',
+  accessibilityLabel = 'Search homes',
 }: SearchFieldProps) {
   const [focused, setFocused] = useState(false);
   const clear = onClear ?? (() => onChangeText(''));
 
   return (
     <View style={[styles.container, focused ? styles.containerFocused : null]}>
-      <Feather name="search" size={18} color={colors.inkTertiary} />
+      <Icon
+        name="search"
+        size={18}
+        color={focused ? colors.accentText : colors.inkTertiary}
+      />
       <TextInput
         value={value}
         onChangeText={onChangeText}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
+        onSubmitEditing={() => Keyboard.dismiss()}
         placeholder={placeholder}
         placeholderTextColor={colors.inkTertiary}
         accessibilityLabel={accessibilityLabel}
@@ -46,7 +57,7 @@ export function SearchField({
           accessibilityLabel="Clear search"
           style={styles.clearButton}
         >
-          <Feather name="x" size={18} color={colors.inkSecondary} />
+          <Icon name="close" size={18} color={colors.accentText} />
         </Pressable>
       ) : null}
     </View>
@@ -55,15 +66,15 @@ export function SearchField({
 
 const styles = StyleSheet.create({
   container: {
-    minHeight: 52,
+    height: 44,
     borderRadius: radii.md,
     borderWidth: 1,
     borderColor: colors.borderStrong,
     backgroundColor: colors.surface,
-    paddingHorizontal: 14,
+    paddingHorizontal: space[3],
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: space[2],
   },
   containerFocused: {
     borderColor: colors.accent,
@@ -77,8 +88,8 @@ const styles = StyleSheet.create({
     paddingVertical: 0,
   },
   clearButton: {
-    width: 36,
-    height: 36,
+    width: 32,
+    height: 32,
     alignItems: 'center',
     justifyContent: 'center',
   },
