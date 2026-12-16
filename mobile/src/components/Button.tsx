@@ -25,14 +25,14 @@ export interface ButtonProps extends Omit<PressableProps, 'style' | 'children'> 
 const labelColor: Record<ButtonVariant, string> = {
   primary: colors.canvas,
   secondary: colors.ink,
-  ghost: colors.brandText,
+  ghost: colors.ink,
   destructive: colors.dangerLabel,
 };
 
 const spinnerColor: Record<ButtonVariant, string> = {
   primary: colors.canvas,
   secondary: colors.ink,
-  ghost: colors.brandText,
+  ghost: colors.ink,
   destructive: colors.dangerLabel,
 };
 
@@ -102,12 +102,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
   },
-  primary: { backgroundColor: colors.ink },
-  primaryPressed: { backgroundColor: colors.inkPressed },
+  // Laterite is the dominant action colour: the primary button is the
+  // one unmissable tap target on its screen. Dark label on laterite.
+  primary: { backgroundColor: colors.accent },
+  primaryPressed: { backgroundColor: colors.accentText },
   secondary: { backgroundColor: colors.surface, borderColor: colors.borderStrong },
   secondaryPressed: { borderColor: colors.inkTertiary },
   ghost: { backgroundColor: 'transparent' },
-  ghostPressed: { backgroundColor: colors.brandSoft },
+  ghostPressed: { backgroundColor: colors.surface },
   destructive: { backgroundColor: colors.danger },
   destructivePressed: { backgroundColor: colors.dangerPressed },
   disabled: { backgroundColor: colors.surfaceSunken, borderColor: 'transparent' },

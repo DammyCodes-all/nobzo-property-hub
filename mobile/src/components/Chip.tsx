@@ -35,8 +35,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   chipSelected: {
-    backgroundColor: colors.brandSoft,
-    borderColor: colors.brand,
+    // Dominant laterite fill: the active filter is obvious at a glance.
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
   },
   label: {
     fontFamily: fontFamilies.semibold,
@@ -45,6 +46,6 @@ const styles = StyleSheet.create({
     color: colors.inkSecondary,
   },
   labelSelected: {
-    color: colors.brandText,
+    color: colors.canvas,
   },
 });
