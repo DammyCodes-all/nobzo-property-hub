@@ -46,6 +46,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: layout.screenGutter,
   },
   scrollContent: {
+    // flexGrow lets a short screen (e.g. an empty state) centre its
+    // content in the viewport height instead of hugging the top.
+    flexGrow: 1,
     width: '100%',
     maxWidth: layout.contentMaxWidth,
     alignSelf: 'center',
