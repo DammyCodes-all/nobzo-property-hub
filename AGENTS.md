@@ -7,10 +7,10 @@ This file is the entry point for a new session. Read it before changing code.
 A full-stack property management system built for the NOBZO Verse Limited Full-Stack Developer Internship assessment:
 
 - `backend/` — NestJS REST API, Drizzle ORM, SQLite, JWT auth, Swagger.
-- `mobile/` — React Native + Expo client for browsing properties.
+- `mobile/` — React Native + Expo client: public browsing for everyone, in-app login/register, and admin create/edit/delete.
 - `docs/` — architecture, decisions, design system, API contract, assessment checklist.
 
-The mobile app is read-only. Administrators manage listings through Swagger/HTTP in v1.
+The mobile app is the whole demo. Anyone can browse; members register/login in the app; admins manage listings (create/edit/delete) from the phone. Swagger/HTTP enforces the same rules server-side.
 
 ## Read first
 
@@ -24,10 +24,10 @@ The mobile app is read-only. Administrators manage listings through Swagger/HTTP
 ## Current status
 
 - **Phase 0 — Foundations and design:** complete; dark Keystone revision approved by user.
-- **Phase 5–6 — Mobile foundation + screens:** complete, awaiting user review.
-- **Phases 1–4 — Backend:** complete and independently verified by the main agent (all tests re-run green, live server smoke-tested); awaiting user review. See `docs/backend-report.md`.
-- Phase 7 (submission polish) is documented in `README.md` and has not started.
-- **Do not begin Phase 7 without explicit user approval.** The user reviews every phase.
+- **Phases 1–4 — Backend:** complete and independently verified (all tests re-run green, live server smoke-tested). See `docs/backend-report.md`.
+- **Phases 5–6 — Mobile foundation + screens:** complete.
+- **Phase 7 — Submission polish + in-app admin:** README rewritten with screenshots, checklist verified, and mobile login/register + admin create/edit/delete added and walkthrough-tested end to end in the app. Awaiting user review before the user commits and pushes.
+- **Do not begin the next phase without explicit user approval.** The user reviews every phase.
 
 ## Repository layout
 
@@ -110,7 +110,7 @@ SQLite specifics:
 - Internal name: **Keystone**.
 - Direction: dark architectural editorial (evening charcoal ground, ivory type), refined away from the default cream + high-contrast serif + terracotta cluster. Revised after user review: white-on-cream read as summery.
 - Display: **Gloock**. UI: **Archivo**. Prices and spec values use Archivo with tabular numerals.
-- Palette: deep warm-charcoal canvas, ivory ink, forest selection (`brand`/`brandText`), lightened laterite accent, dark-tinted semantic state colours. No white surfaces.
+- Palette: deep warm-charcoal canvas, ivory ink, dominant laterite for primary actions and selection, dark-tinted semantic state colours. No white surfaces. Green appears only in the available badge.
 - No kicker/eyebrow above headings. No gradient text, glass, decorative blurs, colored side borders, or shadow-plus-border “ghost cards.”
 - Cards use a border only. Floating controls may use a shadow only.
 - The design preview is `docs/design-system.html`; tokens are documented in `docs/design-system.md`.
