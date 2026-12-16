@@ -24,35 +24,39 @@
     }
 
     :root {
-      --canvas: #F4F1EA;
-      --surface: #FFFFFF;
-      --surface-sunken: #EDE8DE;
-      --skeleton: #E8E2D7;
+      --canvas: #16130F;
+      --surface: #201B15;
+      --surface-sunken: #1A1610;
+      --skeleton: #2C261C;
+      --neutral-soft: #2A251E;
 
-      --ink: #171513;
-      --ink-secondary: #5C574E;
-      --ink-tertiary: #6E675B;
+      --ink: #F3EEE3;
+      --ink-secondary: #BFB5A3;
+      --ink-tertiary: #9C927F;
+      --ink-pressed: #E6DCC3;
 
-      --border: #E2DCD0;
-      --border-strong: #D2C9BA;
+      --border: #393227;
+      --border-strong: #554A38;
 
-      --brand: #153D2F;
-      --brand-pressed: #0C2A20;
-      --brand-soft: #E2EBE4;
+      --brand: #2C7154;
+      --brand-pressed: #256B4F;
+      --brand-soft: #1E3A2C;
+      --brand-text: #93D3B0;
 
-      --accent: #9C4426;
-      --accent-soft: #F4E5DE;
+      --accent: #E07A52;
+      --accent-soft: #3D251B;
+      --accent-text: #E89B78;
 
-      --success: #1D7A4B;
-      --success-soft: #E2F0E7;
-      --warning: #8A570C;
-      --warning-soft: #F5EBD8;
-      --danger: #B23A2E;
-      --danger-soft: #F8E4E1;
-      --info: #2C5578;
-      --info-soft: #E4EDF3;
+      --success: #6FCB95;
+      --success-soft: #173325;
+      --warning: #E3B25C;
+      --warning-soft: #3A2C14;
+      --danger: #F08271;
+      --danger-soft: #3B211C;
+      --info: #97BEDE;
+      --info-soft: #1C2F47;
 
-      --overlay: rgba(23, 21, 19, 0.48);
+      --overlay: rgba(10, 8, 5, 0.52);
 
       --font-display: "Gloock", Georgia, "Times New Roman", serif;
       --font-ui: "Archivo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -74,8 +78,8 @@
       --radius-xl: 24px;
       --radius-pill: 999px;
 
-      --shadow-floating: 0 8px 24px rgba(23, 21, 19, 0.12);
-      --shadow-device: 0 24px 60px rgba(23, 21, 19, 0.14);
+      --shadow-floating: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --shadow-device: 0 24px 60px rgba(0, 0, 0, 0.5);
 
       --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
       --fast: 120ms;
@@ -123,13 +127,13 @@
     }
 
     a {
-      color: var(--brand);
+      color: var(--brand-text);
       text-decoration-thickness: 1px;
       text-underline-offset: 3px;
     }
 
     a:hover {
-      color: var(--brand-pressed);
+      color: var(--ink);
     }
 
     :focus-visible {
@@ -329,12 +333,13 @@
       padding: 10px;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
+      color: #16130F;
       font-size: 11px;
       font-weight: 600;
     }
 
     .swatch-color--dark {
-      color: #FFFFFF;
+      color: #F3EEE3;
       border-color: transparent;
     }
 
@@ -458,35 +463,60 @@
       line-height: 16px;
     }
 
-    .spec-sheet {
+    .spec-rail {
+      position: relative;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       margin-top: 32px;
-      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .spec-rail::before,
+    .spec-rail::after {
+      content: "";
+      position: absolute;
+      top: -1px;
+      width: 1px;
+      height: 8px;
+      background: var(--border-strong);
+    }
+
+    .spec-rail::before {
+      left: 0;
+    }
+
+    .spec-rail::after {
+      right: 0;
+    }
+
+    .spec-item {
+      min-width: 0;
+      padding-right: 12px;
+    }
+
+    .spec-item + .spec-item {
+      padding-left: 16px;
       border-left: 1px solid var(--border);
     }
 
-    .spec-cell {
-      padding: 16px;
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .spec-cell span {
+    .spec-item span {
       display: block;
       color: var(--ink-tertiary);
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
     }
 
-    .spec-cell strong {
+    .spec-item strong {
       display: block;
-      margin-top: 4px;
-      font-size: 18px;
+      margin-top: 6px;
+      font-size: 22px;
       font-weight: 600;
+      line-height: 1.15;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .foundations {
@@ -627,12 +657,12 @@
     }
 
     .button--primary {
-      background: var(--brand);
-      color: #FFFFFF;
+      background: var(--ink);
+      color: var(--canvas);
     }
 
     .button--primary:hover:not(:disabled) {
-      background: var(--brand-pressed);
+      background: var(--ink-pressed);
     }
 
     .button--secondary {
@@ -647,7 +677,7 @@
 
     .button--ghost {
       background: transparent;
-      color: var(--brand);
+      color: var(--brand-text);
     }
 
     .button--ghost:hover:not(:disabled) {
@@ -656,11 +686,11 @@
 
     .button--destructive {
       background: var(--danger);
-      color: #FFFFFF;
+      color: #22100B;
     }
 
     .button--destructive:hover:not(:disabled) {
-      background: #922D24;
+      background: #F49B8C;
     }
 
     .button:disabled {
@@ -678,8 +708,8 @@
     .spinner {
       width: 14px;
       height: 14px;
-      border: 2px solid rgba(255, 255, 255, 0.4);
-      border-top-color: #FFFFFF;
+      border: 2px solid rgba(22, 19, 15, 0.28);
+      border-top-color: #16130F;
       border-radius: 50%;
       animation: spin 700ms linear infinite;
     }
@@ -788,7 +818,11 @@
     .chip.is-selected {
       background: var(--brand-soft);
       border-color: var(--brand);
-      color: var(--brand);
+      color: var(--brand-text);
+    }
+
+    .chip.is-selected:active {
+      border-color: var(--brand-pressed);
     }
 
     .badge-row {
@@ -816,11 +850,11 @@
 
     .badge--sale {
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     .badge--rent {
-      background: var(--surface-sunken);
+      background: var(--neutral-soft);
       color: var(--ink-secondary);
     }
 
@@ -830,7 +864,7 @@
     }
 
     .badge--sold {
-      background: var(--surface-sunken);
+      background: var(--neutral-soft);
       color: var(--ink-tertiary);
     }
 
@@ -1076,7 +1110,7 @@
     .app-chip.is-selected {
       background: var(--brand-soft);
       border-color: var(--brand);
-      color: var(--brand);
+      color: var(--brand-text);
     }
 
     .app-card {
@@ -1282,35 +1316,22 @@
       padding-bottom: 2px;
     }
 
-    .detail-specs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .detail-sheet .spec-rail {
       margin-top: 16px;
-      border-top: 1px solid var(--border);
-      border-left: 1px solid var(--border);
+      padding-top: 12px;
     }
 
-    .detail-spec {
-      padding: 10px 12px;
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    .detail-sheet .spec-item {
+      padding-right: 8px;
     }
 
-    .detail-spec span {
-      display: block;
-      color: var(--ink-tertiary);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+    .detail-sheet .spec-item + .spec-item {
+      padding-left: 10px;
     }
 
-    .detail-spec strong {
-      display: block;
-      margin-top: 2px;
-      font-size: 14px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
+    .detail-sheet .spec-item strong {
+      margin-top: 4px;
+      font-size: 17px;
     }
 
     .detail-description {
@@ -1477,9 +1498,9 @@
     <main id="top">
       <section class="intro" aria-labelledby="intro-title">
         <h1 id="intro-title">A warm, editorial system for property.</h1>
-        <p>Keystone gives Nobzo Property Hub its voice: limestone and ink, forest actions, laterite annotations, Gloock for names and prices, Archivo for everything a person operates. The interface should feel like a well-made estate brochure that happens to be an app.</p>
+        <p>Keystone gives Nobzo Property Hub its voice: a deep warm-charcoal ground, ivory type, forest selection, laterite annotation, Gloock for names and prices, Archivo for everything a person operates. The interface should feel like an architectural model viewed in the evening — photography lit, everything else quiet.</p>
         <div class="intro-meta">
-          <span><strong>Direction:</strong> warm editorial, refined</span>
+          <span><strong>Direction:</strong> dark architectural editorial</span>
           <span><strong>Display:</strong> Gloock</span>
           <span><strong>UI:</strong> Archivo</span>
           <span><strong>Platform:</strong> iOS + Android</span>
@@ -1508,11 +1529,11 @@
           </div>
           <div class="principle">
             <strong>One accent, used for meaning</strong>
-            <span>Forest is for actions. Laterite is for annotation and emphasis. Semantic colour only carries status.</span>
+            <span>Ivory carries the primary action. Forest marks selection and active state; laterite annotates. Semantic colour only carries status.</span>
           </div>
           <div class="principle">
             <strong>Borders and space, not shadows</strong>
-            <span>Cards use a hairline border. Shadows belong to floating controls only.</span>
+            <span>Cards use a hairline border lighter than the ground. Shadows belong to floating controls only.</span>
           </div>
           <div class="principle">
             <strong>Editorial hierarchy, functional UI</strong>
@@ -1532,117 +1553,154 @@
       <section class="section" id="palette" aria-labelledby="palette-title">
         <div class="section-head">
           <h2 id="palette-title">Palette</h2>
-          <p>A warm limestone ground keeps the photography from feeling clinical. Forest carries actions; laterite carries annotation. State colours are reserved for meaning.</p>
+          <p>A deep warm-charcoal ground lets the photography carry the warmth. Ivory carries the primary action, forest marks selection, and laterite annotates. State colours are reserved for meaning.</p>
         </div>
 
         <div class="palette-grid">
           <div class="swatch">
-            <div class="swatch-color" style="background: var(--canvas);">#F4F1EA</div>
+            <div class="swatch-color swatch-color--dark" style="background: var(--canvas);">#16130F</div>
             <div class="swatch-name">Canvas</div>
             <div class="swatch-role">App background</div>
           </div>
           <div class="swatch">
-            <div class="swatch-color" style="background: var(--surface);">#FFFFFF</div>
+            <div class="swatch-color swatch-color--dark" style="background: var(--surface);">#201B15</div>
             <div class="swatch-name">Surface</div>
             <div class="swatch-role">Cards, sheets, inputs</div>
           </div>
           <div class="swatch">
-            <div class="swatch-color" style="background: var(--surface-sunken);">#EDE8DE</div>
+            <div class="swatch-color swatch-color--dark" style="background: var(--surface-sunken);">#1A1610</div>
             <div class="swatch-name">Surface sunken</div>
-            <div class="swatch-role">Image placeholders</div>
+            <div class="swatch-role">Image wells, disabled fills</div>
           </div>
           <div class="swatch">
-            <div class="swatch-color" style="background: var(--skeleton);">#E8E2D7</div>
+            <div class="swatch-color swatch-color--dark" style="background: var(--skeleton);">#2C261C</div>
             <div class="swatch-name">Skeleton</div>
             <div class="swatch-role">Loading blocks</div>
           </div>
 
           <div class="swatch">
-            <div class="swatch-color swatch-color--dark" style="background: var(--ink);">#171513</div>
-            <div class="swatch-name">Ink</div>
-            <div class="swatch-role">Primary text</div>
+            <div class="swatch-color swatch-color--dark" style="background: var(--neutral-soft);">#2A251E</div>
+            <div class="swatch-name">Neutral soft</div>
+            <div class="swatch-role">For rent / sold badges</div>
           </div>
           <div class="swatch">
-            <div class="swatch-color swatch-color--dark" style="background: var(--ink-secondary);">#5C574E</div>
+            <div class="swatch-color" style="background: var(--ink);">#F3EEE3</div>
+            <div class="swatch-name">Ink</div>
+            <div class="swatch-role">Primary text, primary button</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--ink-pressed);">#E6DCC3</div>
+            <div class="swatch-name">Ink pressed</div>
+            <div class="swatch-role">Primary button pressed</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--ink-secondary);">#BFB5A3</div>
             <div class="swatch-name">Ink secondary</div>
             <div class="swatch-role">Supporting text</div>
           </div>
+
           <div class="swatch">
-            <div class="swatch-color swatch-color--dark" style="background: var(--ink-tertiary);">#6E675B</div>
+            <div class="swatch-color" style="background: var(--ink-tertiary);">#9C927F</div>
             <div class="swatch-name">Ink tertiary</div>
             <div class="swatch-role">Captions, metadata</div>
           </div>
           <div class="swatch">
-            <div class="swatch-color" style="background: var(--border);">#E2DCD0</div>
+            <div class="swatch-color swatch-color--dark" style="background: var(--border);">#393227</div>
             <div class="swatch-name">Border</div>
             <div class="swatch-role">Hairlines, card outlines</div>
           </div>
-
           <div class="swatch">
-            <div class="swatch-color" style="background: var(--border-strong);">#D2C9BA</div>
+            <div class="swatch-color swatch-color--dark" style="background: var(--border-strong);">#554A38</div>
             <div class="swatch-name">Border strong</div>
             <div class="swatch-role">Inputs, stronger dividers</div>
           </div>
           <div class="swatch">
-            <div class="swatch-color swatch-color--dark" style="background: var(--brand);">#153D2F</div>
+            <div class="swatch-color swatch-color--dark" style="background: var(--brand);">#2C7154</div>
             <div class="swatch-name">Brand</div>
-            <div class="swatch-role">Primary actions, links</div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color swatch-color--dark" style="background: var(--brand-pressed);">#0C2A20</div>
-            <div class="swatch-name">Brand pressed</div>
-            <div class="swatch-role">Pressed primary</div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color" style="background: var(--brand-soft);">#E2EBE4</div>
-            <div class="swatch-name">Brand soft</div>
-            <div class="swatch-role">Selected chips, soft fills</div>
+            <div class="swatch-role">Selection borders, accents</div>
           </div>
 
           <div class="swatch">
-            <div class="swatch-color swatch-color--dark" style="background: var(--accent);">#9C4426</div>
+            <div class="swatch-color swatch-color--dark" style="background: var(--brand-pressed);">#256B4F</div>
+            <div class="swatch-name">Brand pressed</div>
+            <div class="swatch-role">Pressed selection</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color swatch-color--dark" style="background: var(--brand-soft);">#1E3A2C</div>
+            <div class="swatch-name">Brand soft</div>
+            <div class="swatch-role">Selected chips, soft fills</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--brand-text);">#93D3B0</div>
+            <div class="swatch-name">Brand text</div>
+            <div class="swatch-role">Links, selected labels</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--accent);">#E07A52</div>
             <div class="swatch-name">Accent</div>
-            <div class="swatch-role">Laterite: emphasis, focus</div>
+            <div class="swatch-role">Laterite: focus ring, annotation</div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--accent-text);">#E89B78</div>
+            <div class="swatch-name">Accent text</div>
+            <div class="swatch-role">For sale badge text</div>
           </div>
           <div class="swatch">
-            <div class="swatch-color" style="background: var(--accent-soft);">#F4E5DE</div>
+            <div class="swatch-color swatch-color--dark" style="background: var(--accent-soft);">#3D251B</div>
             <div class="swatch-name">Accent soft</div>
-            <div class="swatch-role">“For sale” badges</div>
+            <div class="swatch-role">“For sale” badge background</div>
           </div>
           <div class="swatch">
-            <div class="swatch-color" style="background: var(--success-soft);">#E2F0E7</div>
+            <div class="swatch-color swatch-color--dark" style="background: var(--success-soft);">#173325</div>
             <div class="swatch-name">Success soft</div>
             <div class="swatch-role">Available badge background</div>
           </div>
           <div class="swatch">
-            <div class="swatch-color swatch-color--dark" style="background: var(--success);">#1D7A4B</div>
+            <div class="swatch-color" style="background: var(--success);">#6FCB95</div>
             <div class="swatch-name">Success</div>
             <div class="swatch-role">Available status</div>
           </div>
 
           <div class="swatch">
-            <div class="swatch-color swatch-color--dark" style="background: var(--warning);">#8A570C</div>
+            <div class="swatch-color swatch-color--dark" style="background: var(--warning-soft);">#3A2C14</div>
+            <div class="swatch-name">Warning soft</div>
+            <div class="swatch-role">Warning badge background</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--warning);">#E3B25C</div>
             <div class="swatch-name">Warning</div>
             <div class="swatch-role">Attention needed</div>
           </div>
           <div class="swatch">
-            <div class="swatch-color swatch-color--dark" style="background: var(--danger);">#B23A2E</div>
-            <div class="swatch-name">Danger</div>
-            <div class="swatch-role">Errors, destructive</div>
+            <div class="swatch-color swatch-color--dark" style="background: var(--danger-soft);">#3B211C</div>
+            <div class="swatch-name">Danger soft</div>
+            <div class="swatch-role">Error background</div>
           </div>
           <div class="swatch">
-            <div class="swatch-color swatch-color--dark" style="background: var(--info);">#2C5578</div>
+            <div class="swatch-color" style="background: var(--danger);">#F08271</div>
+            <div class="swatch-name">Danger</div>
+            <div class="swatch-role">Error text, destructive fill</div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch-color swatch-color--dark" style="background: var(--info-soft);">#1C2F47</div>
+            <div class="swatch-name">Info soft</div>
+            <div class="swatch-role">Rented badge background</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: var(--info);">#97BEDE</div>
             <div class="swatch-name">Info</div>
             <div class="swatch-role">Rented / informational</div>
           </div>
           <div class="swatch">
-            <div class="swatch-color" style="background: var(--overlay);">rgba</div>
+            <div class="swatch-color swatch-color--dark" style="background: var(--overlay);">rgba</div>
             <div class="swatch-name">Overlay</div>
             <div class="swatch-role">Only scrims that protect text</div>
           </div>
         </div>
 
-        <p class="contrast-note">AA checked: ink on canvas ≈ 15:1 · white on brand ≈ 12:1 · laterite on white ≈ 6.4:1 · tertiary on canvas ≈ 4.5:1. Tertiary is for captions only, never body copy. No gradients, no glass, no coloured side borders.</p>
+        <p class="contrast-note">AA checked on the dark ground: ivory on canvas ≈ 16:1 · secondary ≈ 9:1 · tertiary ≈ 6:1 · laterite on canvas ≈ 6.2:1 · every badge pairing ≥ 4.9:1. Tertiary is for captions only, never body copy. No white surfaces, no gradients, no glass, no coloured side borders.</p>
       </section>
 
       <section class="section" id="type" aria-labelledby="type-title">
@@ -1665,11 +1723,11 @@
               <div class="specimen-price">₦250,000,000</div>
               <span class="token-caption">Price · Gloock 26 / 32 · tabular numerals</span>
             </div>
-            <div class="spec-sheet" aria-label="Spec sheet example">
-              <div class="spec-cell"><span>Bedrooms</span><strong>4</strong></div>
-              <div class="spec-cell"><span>Bathrooms</span><strong>5</strong></div>
-              <div class="spec-cell"><span>Area</span><strong>420 m²</strong></div>
-              <div class="spec-cell"><span>Type</span><strong>Duplex</strong></div>
+            <div class="spec-rail" aria-label="Spec rail example">
+              <div class="spec-item"><span>Bedrooms</span><strong>4</strong></div>
+              <div class="spec-item"><span>Bathrooms</span><strong>5</strong></div>
+              <div class="spec-item"><span>Area</span><strong>420 m²</strong></div>
+              <div class="spec-item"><span>Type</span><strong>Duplex</strong></div>
             </div>
           </div>
 
@@ -1696,7 +1754,7 @@
                 <dd class="ui-label" style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-tertiary);">Spec labels only</dd>
               </div>
             </dl>
-            <p class="contrast-note" style="margin-top: 20px;">The overline token labels content inside a spec sheet or badge. It is never an eyebrow above a page heading.</p>
+            <p class="contrast-note" style="margin-top: 20px;">The overline token labels content inside a spec rail or badge. It is never an eyebrow above a page heading.</p>
           </div>
         </div>
       </section>
@@ -1748,7 +1806,7 @@
       <section class="section" id="components" aria-labelledby="components-title">
         <div class="section-head">
           <h2 id="components-title">Components</h2>
-          <p>Controls are standard and familiar. The world enters through type, palette, density, and the spec-sheet move, never through a costume.</p>
+          <p>Controls are standard and familiar. The world enters through type, palette, density, and the spec-rail move, never through a costume.</p>
         </div>
 
         <div class="workbench">
@@ -1853,7 +1911,7 @@
       <section class="section" id="screens" aria-labelledby="screens-title">
         <div class="section-head">
           <h2 id="screens-title">Screens</h2>
-          <p>Two working surfaces carry the assessment: a listing that gets out of the photography's way, and a detail that reads like a precise estate schedule.</p>
+          <p>Two working surfaces carry the assessment: a listing that gets out of the photography's way, and a detail that measures the home along an architectural rail.</p>
         </div>
 
         <div class="screens">
@@ -1961,11 +2019,11 @@
                     </div>
                   </div>
 
-                  <div class="detail-specs">
-                    <div class="detail-spec"><span>Bedrooms</span><strong>4</strong></div>
-                    <div class="detail-spec"><span>Bathrooms</span><strong>5</strong></div>
-                    <div class="detail-spec"><span>Area</span><strong>420 m²</strong></div>
-                    <div class="detail-spec"><span>Type</span><strong>Duplex</strong></div>
+                  <div class="spec-rail">
+                    <div class="spec-item"><span>Beds</span><strong>4</strong></div>
+                    <div class="spec-item"><span>Baths</span><strong>5</strong></div>
+                    <div class="spec-item"><span>Area</span><strong>420 m²</strong></div>
+                    <div class="spec-item"><span>Type</span><strong>Duplex</strong></div>
                   </div>
 
                   <p class="detail-description">A bright, recently renovated duplex with a private garden, generous living space, and secure parking for three cars. The main suite opens onto a quiet terrace; the kitchen is finished in stone and warm timber.</p>
@@ -1973,7 +2031,7 @@
                 </div>
               </div>
             </div>
-            <figcaption>Detail — gallery, spec sheet, description. Static preview.</figcaption>
+            <figcaption>Detail — gallery, spec rail, description. Static preview.</figcaption>
           </figure>
         </div>
       </section>
