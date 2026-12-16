@@ -23,9 +23,11 @@ The mobile app is read-only. Administrators manage listings through Swagger/HTTP
 
 ## Current status
 
-- **Phase 0 — Foundations and design:** complete, awaiting user review.
-- Phases 1–7 are documented in `README.md` and have not started.
-- **Do not begin Phase 1 without explicit user approval.** The user reviews every phase.
+- **Phase 0 — Foundations and design:** complete; dark Keystone revision approved by user.
+- **Phase 5–6 — Mobile foundation + screens:** complete, awaiting user review.
+- **Phases 1–4 — Backend:** complete and independently verified by the main agent (all tests re-run green, live server smoke-tested); awaiting user review. See `docs/backend-report.md`.
+- Phase 7 (submission polish) is documented in `README.md` and has not started.
+- **Do not begin Phase 7 without explicit user approval.** The user reviews every phase.
 
 ## Repository layout
 
@@ -83,7 +85,7 @@ pnpm start
 - Auth is secure by default: a global JWT guard protects every route; `@Public()` opts out. Writes require `ADMIN`.
 - Tests are not optional. Each backend phase adds or updates unit/e2e coverage.
 - Keep docs updated in the same phase as the code.
-- Commit in small, descriptive steps (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).
+- **Do not commit.** The user reviews and commits themselves. Leave per-phase file lists in reports so commits can be split by phase (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).
 
 ## Database seam
 
@@ -106,9 +108,9 @@ SQLite specifics:
 ## Design system
 
 - Internal name: **Keystone**.
-- Direction: warm editorial, refined away from the default cream + high-contrast serif + terracotta cluster.
+- Direction: dark architectural editorial (evening charcoal ground, ivory type), refined away from the default cream + high-contrast serif + terracotta cluster. Revised after user review: white-on-cream read as summery.
 - Display: **Gloock**. UI: **Archivo**. Prices and spec values use Archivo with tabular numerals.
-- Palette: warm limestone canvas, ink, forest brand, laterite accent, semantic state colours.
+- Palette: deep warm-charcoal canvas, ivory ink, forest selection (`brand`/`brandText`), lightened laterite accent, dark-tinted semantic state colours. No white surfaces.
 - No kicker/eyebrow above headings. No gradient text, glass, decorative blurs, colored side borders, or shadow-plus-border “ghost cards.”
 - Cards use a border only. Floating controls may use a shadow only.
 - The design preview is `docs/design-system.html`; tokens are documented in `docs/design-system.md`.
@@ -119,5 +121,6 @@ SQLite specifics:
 - Explain architecture and decisions before implementing a phase.
 - Implement, test, update docs, then stop for review.
 - After each phase report: what changed, which files, how it works, why, edge cases/security, and manual test steps.
+- Write summaries in plain words. Avoid jargon; if a technical term is unavoidable, explain it in a few words right there. Keep it short — a summary, not a full document.
 - Do not claim something works unless it was actually run and verified.
 - Do not start the next phase until the user has reviewed and understood the current one.
