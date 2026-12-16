@@ -1,12 +1,12 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
-import { Feather } from '@expo/vector-icons';
 
 import type { Property } from '@/lib/api';
 import { formatArea, formatPrice, listingTypeLabel } from '@/lib/format';
 import { colors, radii, space } from '@/theme';
 import { fontFamilies, textStyles } from '@/theme/typography';
 import { Badge } from './Badge';
+import { Icon } from './Icon';
 
 export interface PropertyCardProps {
   property: Property;
@@ -14,11 +14,14 @@ export interface PropertyCardProps {
 }
 
 export function PropertyCard({ property, onPress }: PropertyCardProps) {
-  const metaItems = [
-    property.bedrooms != null ? `${property.bedrooms} beds` : null,
-    property.bathrooms != null ? `${property.bathrooms} baths` : null,
-    formatArea(property.areaSqm),
-  ].filter((item): item is string => item != null);
+  const metaItems: { key: string; icon?: 'bed' | 'bath'; label: string }[] = [];
+  if (property.bedrooms != null) {
+    metaItems.push({ key: 'beds', icon: 'bed', label: `${property.bedrooms} beds` });
+  }
+  if (property.bathrooms != null) {
+    metaItems.push({ key: 'baths', icon: 'bath', label: `${property.bathrooms} baths` });
+  }
+  metaItems.push({ key: 'area', label: formatArea(property.areaSqm, property.propertyType) });
 
   return (
     <Pressable
@@ -38,7 +41,7 @@ export function PropertyCard({ property, onPress }: PropertyCardProps) {
           />
         ) : (
           <View style={styles.imageFallback}>
-            <Feather name="image" size={28} color={colors.inkTertiary} />
+            <Icon name="image" size={28} color={colors.inkTertiary} />
           </View>
         )}
         <View style={styles.badgeWrap}>
@@ -55,16 +58,19 @@ export function PropertyCard({ property, onPress }: PropertyCardProps) {
           {property.title}
         </Text>
         <View style={styles.locationRow}>
-          <Feather name="map-pin" size={12} color={colors.inkSecondary} />
+          <Icon name="location" size={12} color={colors.inkSecondary} />
           <Text numberOfLines={1} style={styles.location}>
             {property.location.city}, {property.location.state}
           </Text>
         </View>
         <View style={styles.metaRow}>
           {metaItems.map((item, index) => (
-            <View key={item} style={styles.metaItem}>
+            <View key={item.key} style={styles.metaItem}>
               {index > 0 ? <View style={styles.metaDot} /> : null}
-              <Text style={styles.metaText}>{item}</Text>
+              {item.icon ? (
+                <Icon name={item.icon} size={14} color={colors.inkTertiary} />
+              ) : null}
+              <Text style={styles.metaText}>{item.label}</Text>
             </View>
           ))}
         </View>
