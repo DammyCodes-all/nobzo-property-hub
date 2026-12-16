@@ -16,11 +16,6 @@ export const colors = {
   border: '#393227',
   borderStrong: '#554A38',
 
-  brand: '#2C7154',
-  brandPressed: '#256B4F',
-  brandSoft: '#1E3A2C',
-  brandText: '#93D3B0',
-
   accent: '#E07A52',
   accentSoft: '#3D251B',
   accentText: '#E89B78',
