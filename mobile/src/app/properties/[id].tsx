@@ -9,11 +9,13 @@ import {
   View,
 } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Feather } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { Image } from 'expo-image';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { ApiError } from '@/lib/api';
+import { ApiError, deleteProperty } from '@/lib/api';
+import { useAuth } from '@/lib/auth';
 import {
   formatArea,
   formatPrice,
@@ -36,8 +38,19 @@ export default function PropertyDetailScreen() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const [imageIndex, setImageIndex] = useState(0);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const { isAdmin } = useAuth();
+  const queryClient = useQueryClient();
 
   const query = useProperty(propertyId);
+
+  const deleteMutation = useMutation({
+    mutationFn: () => deleteProperty(propertyId as string),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['properties'] });
+      router.replace('/');
+    },
+  });
 
   const goBack = () => {
     if (router.canGoBack()) {
@@ -54,7 +67,7 @@ export default function PropertyDetailScreen() {
       accessibilityLabel="Back"
       style={[styles.backButton, { top: insets.top + space[4] }]}
     >
-      <Feather name="arrow-left" size={18} color={colors.ink} />
+      <Icon name="back" size={18} color={colors.ink} />
     </Pressable>
   );
 
@@ -65,7 +78,7 @@ export default function PropertyDetailScreen() {
           <Button
             variant="ghost"
             title="Back"
-            icon={<Feather name="arrow-left" size={18} color={colors.brandText} />}
+            icon={<Icon name="back" size={18} color={colors.ink} />}
             onPress={goBack}
           />
         </View>
@@ -96,7 +109,7 @@ export default function PropertyDetailScreen() {
           <Button
             variant="ghost"
             title="Back"
-            icon={<Feather name="arrow-left" size={18} color={colors.brandText} />}
+            icon={<Icon name="back" size={18} color={colors.ink} />}
             onPress={goBack}
           />
         </View>
@@ -130,12 +143,18 @@ export default function PropertyDetailScreen() {
   if (property.bathrooms != null) {
     specItems.push({ label: 'Baths', value: String(property.bathrooms) });
   }
-  specItems.push({ label: 'Area', value: formatArea(property.areaSqm) });
+  specItems.push({
+    label: 'Area',
+    value: formatArea(property.areaSqm, property.propertyType),
+  });
   specItems.push({ label: 'Type', value: propertyTypeLabel(property.propertyType) });
 
   return (
     <View style={styles.root}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
         <View style={styles.hero}>
           {images.length > 0 ? (
             <FlatListGallery
@@ -145,7 +164,7 @@ export default function PropertyDetailScreen() {
             />
           ) : (
             <View style={[styles.heroPlaceholder, { width, aspectRatio: 4 / 3 }]}>
-              <Feather name="image" size={40} color={colors.inkTertiary} />
+              <Icon name="image" size={40} color={colors.inkTertiary} />
             </View>
           )}
           {images.length > 1 ? (
@@ -161,7 +180,7 @@ export default function PropertyDetailScreen() {
           <View style={styles.sheetInner}>
             <Text style={styles.title}>{property.title}</Text>
             <View style={styles.locationRow}>
-              <Feather name="map-pin" size={12} color={colors.inkSecondary} />
+              <Icon name="location" size={12} color={colors.inkSecondary} />
               <Text style={styles.location}>
                 {property.location.address}, {property.location.city},{' '}
                 {property.location.state}
@@ -185,6 +204,64 @@ export default function PropertyDetailScreen() {
 
             <Text style={styles.description}>{property.description}</Text>
 
+            {isAdmin ? (
+              confirmingDelete ? (
+                <View style={styles.confirmBox}>
+                  <Text style={styles.confirmTitle}>Delete this property?</Text>
+                  <Text style={styles.confirmBody}>
+                    “{property.title}” will be removed from the app for good. This cannot be
+                    undone.
+                  </Text>
+                  {deleteMutation.isError ? (
+                    <Text style={styles.deleteError}>
+                      {deleteMutation.error instanceof ApiError
+                        ? deleteMutation.error.message
+                        : 'Something went wrong. Please try again.'}
+                    </Text>
+                  ) : null}
+                  <View style={styles.actionRow}>
+                    <Button
+                      variant="secondary"
+                      title="Cancel"
+                      disabled={deleteMutation.isPending}
+                      onPress={() => setConfirmingDelete(false)}
+                      style={styles.actionButton}
+                    />
+                    <Button
+                      variant="destructive"
+                      title="Delete property"
+                      loading={deleteMutation.isPending}
+                      onPress={() => deleteMutation.mutate()}
+                      style={styles.actionButton}
+                    />
+                  </View>
+                </View>
+              ) : (
+                <View style={styles.actionRow}>
+                  <Button
+                    variant="secondary"
+                    title="Edit"
+                    icon={<Icon name="edit" size={16} color={colors.ink} />}
+                    onPress={() =>
+                      router.push({
+                        pathname: '/properties/edit',
+                        params: { id: property.id },
+                      })
+                    }
+                    style={styles.actionButton}
+                  />
+                  <Button
+                    variant="destructive"
+                    title="Delete"
+                    icon={<Icon name="delete" size={16} color={colors.dangerLabel} />}
+                    onPress={() => setConfirmingDelete(true)}
+                    style={styles.actionButton}
+                  />
+                </View>
+              )
+            ) : null}
+
+            <View style={styles.spacer} />
             <Text style={styles.listedNote}>{relativeListed(property.createdAt)}</Text>
           </View>
         </View>
@@ -295,16 +372,22 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   sheet: {
+    flexGrow: 1,
     marginTop: -space[6],
     backgroundColor: colors.surface,
     borderTopLeftRadius: radii.xl,
     borderTopRightRadius: radii.xl,
   },
+  scrollContent: {
+    flexGrow: 1,
+  },
   sheetInner: {
+    flexGrow: 1,
     width: '100%',
     maxWidth: layout.contentMaxWidth,
     alignSelf: 'center',
-    padding: space[5],
+    paddingHorizontal: space[5],
+    paddingTop: space[6],
     paddingBottom: space[8],
   },
   title: {
@@ -315,7 +398,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    marginTop: space[2],
+    marginTop: space[3],
   },
   location: {
     ...textStyles.bodyS,
@@ -327,7 +410,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     justifyContent: 'space-between',
     gap: space[3],
-    marginTop: space[4],
+    marginTop: space[5],
   },
   price: {
     ...textStyles.priceL,
@@ -344,13 +427,45 @@ const styles = StyleSheet.create({
   description: {
     ...textStyles.body,
     color: colors.inkSecondary,
-    marginTop: space[4],
+    marginTop: space[6],
+  },
+  spacer: {
+    flexGrow: 1,
+  },
+  actionRow: {
+    flexDirection: 'row',
+    gap: space[3],
+    marginTop: space[6],
+  },
+  actionButton: {
+    flex: 1,
+  },
+  confirmBox: {
+    marginTop: space[6],
+    borderWidth: 1,
+    borderColor: colors.danger,
+    borderRadius: radii.lg,
+    backgroundColor: colors.dangerSoft,
+    padding: space[5],
+    gap: space[3],
+  },
+  confirmTitle: {
+    ...textStyles.title,
+    color: colors.ink,
+  },
+  confirmBody: {
+    ...textStyles.bodyS,
+    color: colors.inkSecondary,
+  },
+  deleteError: {
+    ...textStyles.bodyS,
+    color: colors.danger,
   },
   listedNote: {
     ...textStyles.caption,
     color: colors.inkTertiary,
-    marginTop: space[3],
-    paddingTop: space[3],
+    marginTop: space[5],
+    paddingTop: space[4],
     borderTopWidth: 1,
     borderTopColor: colors.border,
   },
