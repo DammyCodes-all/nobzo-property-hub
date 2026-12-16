@@ -20,6 +20,12 @@ export interface SpecRailProps {
  * the caller, never rendered as "0".
  */
 export function SpecRail({ items, compact = false }: SpecRailProps) {
+  // Compact four-up: the first two values are single-digit counts while
+  // Area and Type are words, so equal quarters truncate the longest word
+  // at phone width. Give the wider values more share (Area keeps its
+  // original quarter of the row).
+  const compactFourUp = compact && items.length >= 4;
+  const compactFlex = [1, 1.2, 1.5, 2.3];
   return (
     <View style={[styles.rail, items.length < 4 ? styles.railCenter : null]}>
       <View style={[styles.tick, styles.tickLeft]} />
@@ -27,10 +33,15 @@ export function SpecRail({ items, compact = false }: SpecRailProps) {
         <View
           key={item.label}
           style={[
-            styles.item,
+            // Fewer than four facts (e.g. land): no base flex at all, so the
+            // column shrink-wraps its text. Combining flex: 1 (basis 0) with
+            // a basis override collapsed these columns to zero width on
+            // device, leaving only the borders visible.
+            items.length < 4 ? null : styles.item,
             index > 0 ? styles.itemDivider : null,
             compact ? styles.itemCompact : null,
             items.length < 4 ? styles.itemAuto : null,
+            compactFourUp ? { flex: compactFlex[index] ?? 1 } : null,
           ]}
         >
           <Text style={[textStyles.overline, styles.label]}>{item.label}</Text>
@@ -83,12 +94,12 @@ const styles = StyleSheet.create({
   itemCompact: {
     paddingRight: space[2],
   },
-  // With fewer than four facts (e.g. land), cluster left at content width
-  // instead of stretching single items across the whole row.
+  // With fewer than four facts (e.g. land), cluster at content width
+  // instead of stretching single items across the whole row. No flex
+  // values here on purpose: the column sizes to its text.
   itemAuto: {
     flexGrow: 0,
     flexShrink: 0,
-    flexBasis: 'auto',
     paddingRight: space[6],
   },
   itemDivider: {
