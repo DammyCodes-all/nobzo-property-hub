@@ -38,11 +38,6 @@
       --border: #393227;
       --border-strong: #554A38;
 
-      --brand: #2C7154;
-      --brand-pressed: #256B4F;
-      --brand-soft: #1E3A2C;
-      --brand-text: #93D3B0;
-
       --accent: #E07A52;
       --accent-soft: #3D251B;
       --accent-text: #E89B78;
@@ -108,7 +103,7 @@
     }
 
     ::selection {
-      background: var(--brand-soft);
+      background: var(--accent-soft);
       color: var(--ink);
     }
 
@@ -127,13 +122,13 @@
     }
 
     a {
-      color: var(--brand-text);
+      color: var(--ink);
       text-decoration-thickness: 1px;
       text-underline-offset: 3px;
     }
 
     a:hover {
-      color: var(--ink);
+      color: var(--ink-secondary);
     }
 
     :focus-visible {
@@ -552,7 +547,7 @@
 
     .space-bar {
       width: 18px;
-      background: var(--brand);
+      background: var(--ink);
       border-radius: 3px 3px 0 0;
     }
 
@@ -569,7 +564,7 @@
       place-items: center;
       width: 58px;
       height: 58px;
-      background: var(--brand-soft);
+      background: var(--neutral-soft);
       border: 1px solid var(--border);
       color: var(--ink-secondary);
       font-size: 11px;
@@ -657,12 +652,12 @@
     }
 
     .button--primary {
-      background: var(--ink);
+      background: var(--accent);
       color: var(--canvas);
     }
 
     .button--primary:hover:not(:disabled) {
-      background: var(--ink-pressed);
+      background: var(--accent-text);
     }
 
     .button--secondary {
@@ -677,11 +672,11 @@
 
     .button--ghost {
       background: transparent;
-      color: var(--brand-text);
+      color: var(--ink);
     }
 
     .button--ghost:hover:not(:disabled) {
-      background: var(--brand-soft);
+      background: var(--surface-sunken);
     }
 
     .button--destructive {
@@ -816,13 +811,13 @@
     }
 
     .chip.is-selected {
-      background: var(--brand-soft);
-      border-color: var(--brand);
-      color: var(--brand-text);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--canvas);
     }
 
     .chip.is-selected:active {
-      border-color: var(--brand-pressed);
+      border-color: var(--accent-text);
     }
 
     .badge-row {
@@ -883,7 +878,9 @@
     .state-panel {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       min-height: 260px;
       padding: 24px;
       background: var(--surface);
@@ -1028,16 +1025,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 54px;
-      padding: 12px 20px;
+      min-height: 44px;
+      padding: 8px 20px;
       border-bottom: 1px solid var(--border);
       flex: 0 0 auto;
     }
 
     .app-wordmark {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
     }
 
     .app-bar-meta {
@@ -1067,23 +1065,38 @@
       line-height: 18px;
     }
 
-    .app-search {
+    .app-icon-btn {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      border-radius: var(--radius-pill);
+      color: var(--ink-secondary);
+    }
+
+    .app-icon-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .app-search-field {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-height: 46px;
-      margin-top: 16px;
-      padding: 10px 14px;
-      background: var(--surface);
+      gap: 8px;
+      height: 40px;
+      margin-top: 12px;
+      padding: 0 12px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
+      background: var(--surface);
       color: var(--ink-tertiary);
       font-size: 12px;
     }
 
-    .app-search svg {
-      width: 17px;
-      height: 17px;
+    .app-search-field svg {
+      width: 16px;
+      height: 16px;
       flex: 0 0 auto;
     }
 
@@ -1108,9 +1121,9 @@
     }
 
     .app-chip.is-selected {
-      background: var(--brand-soft);
-      border-color: var(--brand);
-      color: var(--brand-text);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--canvas);
     }
 
     .app-card {
@@ -1498,7 +1511,7 @@
     <main id="top">
       <section class="intro" aria-labelledby="intro-title">
         <h1 id="intro-title">A warm, editorial system for property.</h1>
-        <p>Keystone gives Nobzo Property Hub its voice: a deep warm-charcoal ground, ivory type, forest selection, laterite annotation, Gloock for names and prices, Archivo for everything a person operates. The interface should feel like an architectural model viewed in the evening — photography lit, everything else quiet.</p>
+        <p>Keystone gives Nobzo Property Hub its voice: a deep warm-charcoal ground, ivory type, ivory selection, laterite annotation, Gloock for names and prices, Archivo for everything a person operates. The interface should feel like an architectural model viewed in the evening — photography lit, everything else quiet.</p>
         <div class="intro-meta">
           <span><strong>Direction:</strong> dark architectural editorial</span>
           <span><strong>Display:</strong> Gloock</span>
@@ -1529,7 +1542,7 @@
           </div>
           <div class="principle">
             <strong>One accent, used for meaning</strong>
-            <span>Ivory carries the primary action. Forest marks selection and active state; laterite annotates. Semantic colour only carries status.</span>
+            <span>Laterite carries the primary action and selection — the one dominant colour. Semantic colour only carries status.</span>
           </div>
           <div class="principle">
             <strong>Borders and space, not shadows</strong>
@@ -1553,7 +1566,7 @@
       <section class="section" id="palette" aria-labelledby="palette-title">
         <div class="section-head">
           <h2 id="palette-title">Palette</h2>
-          <p>A deep warm-charcoal ground lets the photography carry the warmth. Ivory carries the primary action, forest marks selection, and laterite annotates. State colours are reserved for meaning.</p>
+          <p>A deep warm-charcoal ground lets the photography carry the warmth. Laterite is the one dominant action colour; ivory is the ink. State colours are reserved for meaning.</p>
         </div>
 
         <div class="palette-grid">
@@ -1586,12 +1599,12 @@
           <div class="swatch">
             <div class="swatch-color" style="background: var(--ink);">#F3EEE3</div>
             <div class="swatch-name">Ink</div>
-            <div class="swatch-role">Primary text, primary button</div>
+            <div class="swatch-role">Primary text</div>
           </div>
           <div class="swatch">
             <div class="swatch-color" style="background: var(--ink-pressed);">#E6DCC3</div>
             <div class="swatch-name">Ink pressed</div>
-            <div class="swatch-role">Primary button pressed</div>
+            <div class="swatch-role">Pressed labels on light fills</div>
           </div>
           <div class="swatch">
             <div class="swatch-color" style="background: var(--ink-secondary);">#BFB5A3</div>
@@ -1613,27 +1626,6 @@
             <div class="swatch-color swatch-color--dark" style="background: var(--border-strong);">#554A38</div>
             <div class="swatch-name">Border strong</div>
             <div class="swatch-role">Inputs, stronger dividers</div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color swatch-color--dark" style="background: var(--brand);">#2C7154</div>
-            <div class="swatch-name">Brand</div>
-            <div class="swatch-role">Selection borders, accents</div>
-          </div>
-
-          <div class="swatch">
-            <div class="swatch-color swatch-color--dark" style="background: var(--brand-pressed);">#256B4F</div>
-            <div class="swatch-name">Brand pressed</div>
-            <div class="swatch-role">Pressed selection</div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color swatch-color--dark" style="background: var(--brand-soft);">#1E3A2C</div>
-            <div class="swatch-name">Brand soft</div>
-            <div class="swatch-role">Selected chips, soft fills</div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color" style="background: var(--brand-text);">#93D3B0</div>
-            <div class="swatch-name">Brand text</div>
-            <div class="swatch-role">Links, selected labels</div>
           </div>
           <div class="swatch">
             <div class="swatch-color" style="background: var(--accent);">#E07A52</div>
@@ -1920,13 +1912,14 @@
               <div class="phone-screen">
                 <div class="app-bar">
                   <div class="app-wordmark">NOBZO</div>
-                  <div class="app-bar-meta">12 homes</div>
+                  <div class="app-icon-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </div>
                 </div>
                 <div class="app-content">
                   <div class="app-heading">Available homes</div>
                   <div class="app-count">12 properties in Lagos and Abuja</div>
-
-                  <div class="app-search">
+                  <div class="app-search-field">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                     <span>Lekki, Ikoyi, Abuja</span>
                   </div>
