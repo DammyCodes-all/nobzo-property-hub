@@ -4,7 +4,7 @@ Base URL: `http://localhost:3000/api/v1`
 Interactive docs: `http://localhost:3000/docs` (Swagger UI)
 OpenAPI JSON: `http://localhost:3000/docs-json`
 
-This document is the contract. Swagger is the source of truth once the backend exists; keep both in sync.
+This document says what the API promises. Swagger shows the same thing live once the backend is running. If one changes, update the other so they match.
 
 ## Authentication
 
@@ -14,9 +14,11 @@ Protected routes require:
 Authorization: Bearer <accessToken>
 ```
 
-Tokens are HS256 JWTs, valid for 1 hour. There are no refresh tokens in v1.
+Tokens are JWTs (signed login tokens) using HS256 signing. They are valid for 1 hour. There are no refresh tokens in this version.
 
-## Response envelopes
+## What responses look like
+
+Every response uses the same outer shape (sometimes called an envelope). Success puts the result under `data`. Errors always carry the same fields. Nothing else leaks out.
 
 ### Success
 
@@ -55,7 +57,7 @@ List:
 }
 ```
 
-`details` is optional and appears for validation errors. Stack traces and database errors are never returned.
+`details` is optional. It appears on validation errors, where it lists what was wrong. Stack traces and database errors are never returned.
 
 ## Status codes
 
@@ -64,7 +66,7 @@ List:
 | `200` | Success |
 | `201` | Created (register, create property) |
 | `204` | Deleted |
-| `400` | Validation or malformed request |
+| `400` | Validation failed, or the request was badly formed |
 | `401` | Missing, invalid, or expired token |
 | `403` | Authenticated but not allowed |
 | `404` | Resource not found |
@@ -105,7 +107,7 @@ Public. Creates a `USER`. Rate-limited.
 }
 ```
 
-Rules: name 2–120, valid email, password 8–128. Role is never accepted from the client.
+Rules: name 2 to 120 characters, a valid email, password 8 to 128 characters. A signup request cannot set its own role. The server always makes a `USER`.
 
 ### `POST /auth/login`
 
@@ -115,7 +117,7 @@ Public. Rate-limited.
 { "email": "ada@example.com", "password": "correct horse battery staple" }
 ```
 
-`200` returns the same shape as register. Invalid credentials return `401` with `"Invalid email or password"`.
+`200` returns the same shape as register. A wrong email or password returns `401` with `"Invalid email or password"`. The message never says which half was wrong.
 
 ### `GET /auth/me`
 
@@ -162,11 +164,11 @@ Authenticated. Returns the current user:
 }
 ```
 
-`priceMinor` is in kobo. ₦250,000,000 is `25000000000`. The mobile client formats it; the API does not return a display string. `bedrooms` and `bathrooms` can be `null` for land or commercial properties.
+`priceMinor` is in kobo (100 kobo makes ₦1). ₦250,000,000 is `25000000000`. The mobile app turns that number back into a naira price. The API never sends a ready-made display string. `bedrooms` and `bathrooms` can be `null` (empty) for land or commercial properties, where beds and baths do not apply.
 
 ### `GET /properties`
 
-Public. Returns available and unavailable properties; clients filter with `status`.
+Public. By default this returns every property, available or not. Clients ask for one kind with filters, for example `status=AVAILABLE`. The mobile app always asks for available ones.
 
 Query parameters:
 
@@ -175,16 +177,16 @@ Query parameters:
 | `page` | integer | `1` | ≥ 1 |
 | `limit` | integer | `12` | 1–50 |
 | `q` | string | — | Matches title, address, or city |
-| `city` | string | — | Exact-ish match, case-insensitive |
+| `city` | string | — | Whole city name, letter case does not matter |
 | `propertyType` | enum | — | `APARTMENT`, `HOUSE`, `DUPLEX`, `LAND`, `COMMERCIAL` |
 | `status` | enum | — | `AVAILABLE`, `RENTED`, `SOLD` |
 | `sort` | enum | `newest` | `newest`, `price_asc`, `price_desc` |
 
-Unknown query parameters are rejected. The mobile listing screen sends `status=AVAILABLE`.
+Unknown query parameters are rejected with `400`, so a spelling mistake in a parameter name fails loudly instead of being silently ignored. The mobile listing screen sends `status=AVAILABLE`.
 
 ### `GET /properties/:id`
 
-Public. `404` if the property does not exist. Invalid UUID → `400`.
+Public. `404` if the property does not exist. An id that is not a UUID gives `400` instead.
 
 ### `POST /properties`
 
@@ -212,11 +214,11 @@ Public. `404` if the property does not exist. Invalid UUID → `400`.
 }
 ```
 
-`201` returns the created property. Validation: title 3–160, description 20–5000, price positive, area positive, 1–10 valid URLs.
+`201` returns the created property. Checks before saving: title 3 to 160 characters, description 20 to 5000, price must be positive, area must be positive, and 1 to 10 valid image links.
 
 ### `PATCH /properties/:id`
 
-`ADMIN` only. Same fields, all optional. At least one field must be present. `200` returns the updated property; `404` if missing.
+`ADMIN` only. Same fields as create, and every field is optional. At least one field must be sent. `200` returns the updated property. `404` if it does not exist.
 
 ### `DELETE /properties/:id`
 
@@ -226,13 +228,13 @@ Public. `404` if the property does not exist. Invalid UUID → `400`.
 
 ### `GET /health`
 
-Public. Checks the database.
+Public. Pings the database and reports whether it answered.
 
 ```json
 { "data": { "status": "ok", "database": "up", "uptime": 123.45, "timestamp": "..." } }
 ```
 
-If the database is unreachable, `503` with `"database": "down"`.
+If the database cannot be reached, the API answers `503` with `"database": "down"`.
 
 ## Authorization matrix
 
@@ -277,4 +279,4 @@ curl -s -X POST http://localhost:3000/api/v1/properties \
 - `POST /auth/login`: 5 requests/minute per IP.
 - `POST /auth/register`: 3 requests/minute per IP.
 
-Exact values are configured in Phase 2 and documented in Swagger.
+These limits live in the backend settings and are shown in Swagger.
