@@ -11,7 +11,26 @@ export function formatPrice(priceMinor: number, currency = 'NGN'): string {
   }).format(priceMinor / 100);
 }
 
-export function formatArea(areaSqm: number): string {
+const SQM_PER_PLOT = 600; // standard Nigerian plot
+const SQM_PER_ACRE = 4046.86;
+
+function trimNumber(value: number, digits: number): string {
+  return Number(value.toFixed(digits)).toString();
+}
+
+/**
+ * Land displays in local units (plots, then acres at an acre+); buildings
+ * stay in square metres, as they are marketed. (Server stores m² in areaSqm.)
+ */
+export function formatArea(areaSqm: number, propertyType?: PropertyType): string {
+  if (propertyType === 'LAND') {
+    if (areaSqm >= SQM_PER_ACRE) {
+      const acres = areaSqm / SQM_PER_ACRE;
+      return `${trimNumber(acres, 2)} ${acres === 1 ? 'acre' : 'acres'}`;
+    }
+    const plots = areaSqm / SQM_PER_PLOT;
+    return `${trimNumber(plots, 1)} ${plots === 1 ? 'plot' : 'plots'}`;
+  }
   return `${areaSqm} m²`;
 }
 
