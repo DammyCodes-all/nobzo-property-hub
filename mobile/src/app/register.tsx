@@ -67,72 +67,79 @@ export default function RegisterScreen() {
   return (
     <Screen scroll>
       <BackRow />
-      <Text style={styles.heading}>Create your account</Text>
+      <View style={styles.centered}>
+        <Text style={styles.heading}>Create your account</Text>
 
-      <View style={styles.form}>
-        <TextField
-          label="Name"
-          value={name}
-          onChangeText={setName}
-          error={fieldErrors.name}
-          placeholder="Ada Okafor"
-          autoComplete="name"
-          textContentType="name"
-          returnKeyType="next"
-        />
-        <TextField
-          label="Email"
-          value={email}
-          onChangeText={setEmail}
-          error={fieldErrors.email}
-          placeholder="ada@example.com"
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoComplete="email"
-          textContentType="emailAddress"
-          returnKeyType="next"
-        />
-        <TextField
-          label="Password"
-          value={password}
-          onChangeText={setPassword}
-          error={fieldErrors.password}
-          hint="At least 8 characters."
-          placeholder="Choose a password"
-          secureToggle
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoComplete="new-password"
-          textContentType="newPassword"
-          returnKeyType="next"
-        />
-        <TextField
-          label="Confirm password"
-          value={confirmPassword}
-          onChangeText={setConfirmPassword}
-          error={fieldErrors.confirm}
-          placeholder="Repeat your password"
-          secureToggle
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoComplete="new-password"
-          textContentType="newPassword"
-          returnKeyType="go"
-          onSubmitEditing={() => void submit()}
-        />
-        {formError ? (
-          <View style={styles.errorBox}>
-            <Text style={styles.errorText}>{formError}</Text>
-          </View>
-        ) : null}
-        <Button title="Create account" loading={submitting} onPress={() => void submit()} />
+        <View style={styles.form}>
+          <TextField
+            label="Name"
+            value={name}
+            onChangeText={setName}
+            error={fieldErrors.name}
+            placeholder="Ada Okafor"
+            autoComplete="name"
+            textContentType="name"
+            returnKeyType="next"
+          />
+          <TextField
+            label="Email"
+            value={email}
+            onChangeText={setEmail}
+            error={fieldErrors.email}
+            placeholder="ada@example.com"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="email"
+            textContentType="emailAddress"
+            returnKeyType="next"
+          />
+          <TextField
+            label="Password"
+            value={password}
+            onChangeText={setPassword}
+            error={fieldErrors.password}
+            hint="At least 8 characters."
+            placeholder="Choose a password"
+            secureToggle
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="new-password"
+            textContentType="newPassword"
+            returnKeyType="next"
+          />
+          <TextField
+            label="Confirm password"
+            value={confirmPassword}
+            onChangeText={setConfirmPassword}
+            error={fieldErrors.confirm}
+            placeholder="Repeat your password"
+            secureToggle
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="new-password"
+            textContentType="newPassword"
+            returnKeyType="go"
+            onSubmitEditing={() => void submit()}
+          />
+          {formError ? (
+            <View style={styles.errorBox}>
+              <Text style={styles.errorText}>{formError}</Text>
+            </View>
+          ) : null}
+          <Button title="Create account" loading={submitting} onPress={() => void submit()} />
+        </View>
       </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  centered: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingVertical: space[6],
+  },
   heading: {
     ...textStyles.displayL,
     color: colors.ink,
