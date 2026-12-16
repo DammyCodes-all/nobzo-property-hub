@@ -1,6 +1,6 @@
 # Architecture
 
-Status: implemented. Backend phases 1–4 and mobile phases 5–7 are built and verified; see `docs/assessment-checklist.md` for the requirement map.
+Status: built and checked. Backend phases 1 to 4 and mobile phases 5 to 7 are done. See `docs/assessment-checklist.md` for which brief requirement lives where.
 
 ## System overview
 
@@ -16,7 +16,7 @@ NestJS API  /api/v1
         └── ConfigModule / DatabaseModule
 ```
 
-The backend is a **modular monolith**. The assessment is one CRUD domain with authentication; splitting it into services would add network calls, deployment steps, and distributed failure modes without a product reason. Nest modules provide the boundaries, and repository interfaces provide the database seam.
+The backend is one app split into modules (a modular monolith). The brief is one list of properties with login on top. Splitting it into separate services would add network calls between parts, extra deployment steps, and failures that only show up when parts cannot reach each other, with no product reason. Nest modules keep the parts apart, and the repository interfaces (the swap layer) keep the database behind one door.
 
 ## Repository layout
 
@@ -72,14 +72,14 @@ nobzo-property-hub/
 
 | Module | Responsibility | Depends on |
 |---|---|---|
-| `ConfigModule` | Load `.env`, validate with Joi, fail fast | — |
-| `DatabaseModule` | Open SQLite, enable pragmas, provide Drizzle | Config |
+| `ConfigModule` | Load `.env` settings, check them with Joi, stop at startup if they are wrong | — |
+| `DatabaseModule` | Open SQLite, switch on its settings (see below), provide Drizzle | Config |
 | `UsersModule` | User lookup/creation; provides `UsersRepository` binding | Database |
 | `AuthModule` | Register/login/me, Argon2id, JWT strategy, token issuing | Users |
 | `PropertiesModule` | CRUD, filters, pagination, response mapping | Database |
 | `HealthModule` | DB-backed health check | Database |
 
-`AppModule` imports the feature modules and registers the global guards and throttler.
+`AppModule` brings the feature modules together and registers the global guards (the checks that run on every request) and the rate limiter.
 
 ## Request lifecycle
 
@@ -98,7 +98,7 @@ request-id middleware
   → request logging
 ```
 
-The exception filter and validation configuration live in `app.setup.ts`, which is called by `main.ts` and by the e2e bootstrap. Tests therefore exercise the same pipes and error shape as the running app.
+The error handler and the validation settings live in `app.setup.ts`. Both `main.ts` (the real server) and the end-to-end tests call it, so the tests hit the same checks and produce the same error shapes as the running app.
 
 ## Data model
 
@@ -140,21 +140,21 @@ SQLite tables use snake_case columns and camelCase TypeScript fields.
 | `created_at` | `integer` | Unix milliseconds |
 | `updated_at` | `integer` | Unix milliseconds |
 
-Indexes: `status`, `city`, `price_minor`, `created_at`. Check constraints on the enum-like text columns and positive price/area.
+Indexes (quick lookup shortcuts the database keeps up to date): `status`, `city`, `price_minor`, `created_at`. Check constraints (rules the database itself enforces) sit on the enum-like text columns and keep price and area positive.
 
 ### Why these choices
 
-- **SQLite now.** One file, no server, trivial local setup. WAL mode and foreign keys are enabled per connection.
-- **UUIDs as text.** Safe to expose, portable to Postgres `uuid`. SQLite has no native UUID type.
-- **Timestamps as integer milliseconds.** Drizzle maps them to `Date`; the API serializes ISO strings.
-- **Images as JSON text.** SQLite has no array type. The repository maps the JSON string to `string[]`; Postgres can use `text[]` or `jsonb`.
-- **Enums as text plus checks.** SQLite has no enum type. TypeScript unions and database checks both enforce the values.
-- **Money as integer kobo.** Avoids floating point. SQLite integers are 64-bit, so ₦250,000,000 (25,000,000,000 kobo) is safe.
-- **Hard delete.** Matches CRUD scope. Soft delete and audit logs are future work.
+- SQLite now. One file, no server to install, setup stays trivial. WAL mode (faster, safer writes) and foreign keys (linked rows must stay valid) are switched on every time the database opens.
+- UUIDs as text. Safe to show in web addresses, and they can move to Postgres `uuid` columns later. SQLite has no built-in UUID type.
+- Timestamps as integer milliseconds. Drizzle turns them into `Date` values in code. The API sends them back as ISO text like `2026-12-16T10:00:00.000Z`.
+- Images as JSON text. SQLite has no array type, so the links sit in one column as a JSON list. The repository layer turns that text into a `string[]` (a list of links). Postgres could use `text[]` or `jsonb` instead.
+- Enums as text plus checks. SQLite has no enum type, so TypeScript unions (fixed lists of allowed values) and database check rules both enforce the values.
+- Money as integer kobo. Whole numbers cannot drift the way decimals do. SQLite integers hold 64 bits, so ₦250,000,000 (25,000,000,000 kobo) is safe.
+- Hard delete. Matches the brief's delete. Soft delete (hiding rows) and history logs are future work.
 
-## Repository seam
+## The database swap layer
 
-Services depend on interfaces, not Drizzle:
+Services depend on interfaces (a promise of the methods listed below), not on Drizzle:
 
 ```ts
 export interface PropertiesRepository {
@@ -168,20 +168,20 @@ export interface PropertiesRepository {
 export const PROPERTIES_REPOSITORY = Symbol('PROPERTIES_REPOSITORY');
 ```
 
-The SQLite implementation lives in `modules/properties/repositories/sqlite-properties.repository.ts` and imports Drizzle. The service injects `PROPERTIES_REPOSITORY`. This is the only abstraction added for swappability; it also makes the service unit-testable without a database.
+The SQLite version of this lives in `modules/properties/repositories/sqlite-properties.repository.ts` and is the place that imports Drizzle. The service asks for `PROPERTIES_REPOSITORY` and gets whichever version is registered. That is the only extra layer added for swappability. It also lets the service be unit tested with a fake repository, no database needed.
 
-**PostgreSQL swap path:** add `src/database/postgres/` with a Postgres schema and migrations, implement the same repository interfaces with the Postgres driver, and change the provider binding. Domain types, services, controllers, DTOs, and the mobile client stay unchanged. This is real work, not an environment-variable toggle.
+Switching to PostgreSQL later: add `src/database/postgres/` with a Postgres schema and migrations, write the same repository interfaces again with the Postgres driver, and change which version is registered. Domain types, services, controllers, request shapes, and the mobile app stay unchanged. It is real work, not a setting you flip.
 
 ## Authentication and authorization
 
-- Registration accepts `name`, `email`, `password`; it always creates a `USER`. The role is never read from the request.
-- Passwords are hashed with Argon2id. Login errors are generic.
-- Access tokens are HS256 JWTs, 1 hour, with `iss` and `aud` checks. Payload contains `sub` only.
-- `JwtStrategy.validate()` loads the user from the database, so deleted users and role changes take effect immediately.
-- A global `JwtAuthGuard` protects all routes. `@Public()` marks the exceptions: register, login, property reads, health.
-- `RolesGuard` reads `@Roles(...)` metadata. Property writes require `ADMIN`.
-- Login and registration are rate-limited more tightly than the global default.
-- No refresh tokens, password reset, or email verification in v1. These are documented limitations.
+- Registration takes `name`, `email`, `password`. It always creates a `USER`. The role is never read from the request.
+- Passwords are hashed with Argon2id. Login errors stay vague, so nobody can tell whether an email exists.
+- Login tokens (JWTs) use HS256 signing, last 1 hour, and check who issued them and who they are for (`iss` and `aud`). The token carries only the user id (`sub`).
+- The login check loads the user from the database on every signed-in request. Deleted users lose access at once, and role changes apply right away.
+- A global `JwtAuthGuard` (login check on every route) protects all routes. `@Public()` marks the exceptions: register, login, property reads, health.
+- `RolesGuard` reads the `@Roles(...)` marks. Property writes require `ADMIN`.
+- Login and registration are rate-limited more tightly than the global default (repeated tries get slowed down).
+- No refresh tokens, password reset, or email verification in this version. These are known limits, written down in the checklist.
 
 ## API surface
 
@@ -192,47 +192,47 @@ See `docs/api.md` for the full contract. Summary:
 - `POST /api/v1/properties`, `PATCH /api/v1/properties/:id`, `DELETE /api/v1/properties/:id`
 - `GET /api/v1/health`
 
-Success responses use `{ "data": ... }`; lists add `meta`. Errors use a flat envelope with `statusCode`, `error`, `message`, optional `details`, `path`, `timestamp`, and `requestId`.
+Success responses use `{ "data": ... }`. Lists add `meta` (page counts). Errors use one flat shape with `statusCode`, `error`, `message`, optional `details`, `path`, `timestamp`, and `requestId`.
 
 ## Validation and error handling
 
-- Global `ValidationPipe`: `whitelist: true`, `forbidNonWhitelisted: true`, `transform: true`. Unknown fields are rejected, which prevents mass assignment.
-- DTOs use `class-validator` and explicit `@ApiProperty` decorators.
-- UUID path params are validated before reaching the service.
-- The exception filter normalizes `HttpException` responses, maps validation errors to `details`, maps SQLite constraint errors to `409`, and returns a generic `500` without a stack trace.
-- Request IDs are accepted from `x-request-id` or generated, returned in the response header, and included in logs and error bodies.
-- Request logs contain method, path, status, duration, and request ID; never bodies or passwords.
+- Global `ValidationPipe`: `whitelist: true`, `forbidNonWhitelisted: true`, `transform: true`. Unknown fields are rejected, so a client cannot set fields it should not be able to set (mass assignment).
+- Request shapes (DTOs) use `class-validator` and explicit `@ApiProperty` marks for Swagger.
+- UUID path params (the id in the web address) are checked before they reach the service.
+- The error handler tidies up `HttpException` replies, moves validation problems into `details`, turns SQLite rule failures into `409`, and answers `500` in general words with no stack trace.
+- Request IDs come from the `x-request-id` header or are made up by the server. They go back in the response header and appear in logs and error bodies.
+- Request logs hold the method, path, status, duration, and request ID. Never bodies or passwords.
 
 ## Security checklist
 
-- Argon2id hashes; password hashes never leave the users repository.
-- JWT secret validated at startup (minimum 32 characters); never committed.
-- Secure-by-default global JWT guard.
-- Role from the database, not from the token or request body.
-- Rate limiting on credential endpoints.
-- Helmet and a CORS allowlist.
-- Parameterized Drizzle queries; no raw SQL with user input.
-- Search wildcard escaping.
-- Generic login errors to reduce account enumeration.
-- Swagger exposed for the assessment; documented as something to protect or disable in production.
+- Argon2id hashes. Password hashes never leave the users repository layer.
+- JWT secret checked at startup (minimum 32 characters). Never committed to Git.
+- Login required by default, through the global JWT guard.
+- Role comes from the database, not from the token or the request body.
+- Rate limiting on the login and register endpoints.
+- Helmet (safety headers) and a CORS allowlist (only listed websites may call the API from a browser).
+- Parameterized Drizzle queries (values are passed safely, never pasted into SQL text).
+- Search treats `%` and `_` as normal characters, not patterns, so they cannot widen a search.
+- Login errors stay vague, so attackers cannot tell which emails exist.
+- Swagger is exposed for the assessment. In a real deployment it should be protected or turned off.
 - No secrets, database files, or `.env` files in Git.
 
 ## Testing strategy
 
-- **Unit:** auth service (duplicate email, wrong password, successful login), properties service (filters, pagination, not-found) with repository mocks.
-- **E2E:** a real SQLite test database (`:memory:`), migrations applied, tables truncated between suites. Covers register → login → me, CRUD, authorization matrix (`401`, `403`, admin success), validation, `404`, duplicate email `409`, filters, and pagination.
+- Unit tests: the auth service (duplicate email, wrong password, good login) and the properties service (filters, paging, not found), using fake repositories (mocks) instead of a real database.
+- End-to-end (e2e) tests: a real Nest app on a real SQLite test database (`:memory:`, gone when the tests end). Migrations run first, and tables are cleared between test groups. They cover register, then login, then `me`; create/read/update/delete; who may do what (`401` with no login, `403` for members, success for admin); validation; `404`; duplicate email (`409`); filters; and paging.
 - `pnpm test`, `pnpm test:e2e`, `pnpm lint`.
 
 ## Mobile architecture
 
-- Expo Router for file-based navigation; a stack with listing and detail routes.
-- TanStack Query for server state, caching, retries, pull-to-refresh, and loading/error states.
-- `expo-image` for caching, transitions, and placeholders.
-- Keystone tokens in `src/theme/`; plain `StyleSheet`; no UI kit, no state library, no NativeWind.
-- API base URL from `EXPO_PUBLIC_API_URL`. Document `localhost` (iOS simulator), `10.0.2.2` (Android emulator), and the machine's LAN IP (physical device).
-- Phone-first layout; two-column listing on tablets (≥700px) with a maximum content width.
-- Auth session in `src/lib/auth.tsx`: the access token is held in memory for API calls and persisted with SecureStore on phones (web build: `localStorage`, demo only). The profile icon opens login/register; signed-in admins additionally get New/Edit/Delete UI (`AdminGate` hides forms from non-admins, and the server enforces the same rule with 403).
+- Expo Router handles navigation by files. A stack (screens pushed on top of each other) holds the listing and detail routes.
+- TanStack Query holds server data in the app: caching (keeping data around so it loads faster), retries, pull-to-refresh, and the loading/error states.
+- `expo-image` loads photos, with caching, transitions, and placeholders.
+- Keystone tokens live in `src/theme/`. Plain `StyleSheet` styling. No UI kit, no state library, no NativeWind.
+- API base URL comes from `EXPO_PUBLIC_API_URL`. Use `localhost` on the iOS simulator, `10.0.2.2` on the Android emulator, and your computer's LAN IP (its address on your Wi-Fi) on a real phone.
+- Phone-first layout. On tablets the listing goes two columns (700px and wider) with a maximum content width.
+- The login session lives in `src/lib/auth.tsx`. The token is held in memory for API calls and saved with SecureStore on phones (the web build uses `localStorage`, demo only). The profile icon opens login and register. Signed-in admins also get the New, Edit and Delete controls (`AdminGate` hides the forms from non-admins, and the server blocks them with `403` anyway).
 
 ## Out of scope for v1
 
-File uploads (including picking photos from the gallery; listing photos are pasted URLs), refresh tokens, password reset, email verification, soft delete, audit logs, multi-tenancy, payments, favourites, messaging, deployment automation. Each is listed in the assessment checklist as a deliberate boundary.
+File uploads (including picking photos from the gallery; listing photos are pasted links), refresh tokens, password reset, email verification, soft delete, history logs, multi-tenancy (many separate organisations in one system), payments, favourites, messaging, and deployment automation. Each one is written down in the assessment checklist as a deliberate boundary.
